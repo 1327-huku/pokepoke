@@ -27,19 +27,51 @@
             height: 100dvh;
         }
 
+        /* --- 神々しい背景画像レイヤー --- */
+        .bg-scene-wrapper {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .bg-scene-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            animation: bgBreath 10s ease-in-out infinite;
+            transition: transform 1.6s cubic-bezier(0.4, 0, 0.2, 1), filter 1.6s ease;
+        }
+        @keyframes bgBreath {
+            0%, 100% { transform: scale(1.02); filter: brightness(0.95); }
+            50% { transform: scale(1.07); filter: brightness(1.08); }
+        }
+        /* ガチャ抽選時の背景ブースト */
+        .bg-boost .bg-scene-image {
+            transform: scale(1.22) !important;
+            filter: brightness(1.55) saturate(1.3) !important;
+        }
+        /* ボタンやパックを見やすくする上下ビネット */
+        .bg-vignette {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 48%, rgba(0, 0, 0, 0.05) 35%, rgba(2, 6, 23, 0.58) 100%);
+        }
+
         /* --- 背景の浮遊パーティクル --- */
         .bg-ambient {
             position: fixed;
             inset: 0;
             background-image: 
-                radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.45), transparent),
-                radial-gradient(2px 2px at 80% 20%, rgba(236,72,153,0.5), transparent),
-                radial-gradient(3px 3px at 40% 70%, rgba(56,189,248,0.4), transparent),
-                radial-gradient(2px 2px at 75% 80%, rgba(250,204,21,0.45), transparent);
+                radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.65), transparent),
+                radial-gradient(2px 2px at 80% 20%, rgba(253,224,71,0.7), transparent),
+                radial-gradient(3px 3px at 40% 70%, rgba(255,255,255,0.55), transparent),
+                radial-gradient(2px 2px at 75% 80%, rgba(250,204,21,0.65), transparent);
             background-size: 240px 240px;
-            animation: ambientDrift 18s linear infinite;
+            animation: ambientDrift 16s linear infinite;
             pointer-events: none;
-            z-index: 0;
+            z-index: 1;
         }
         @keyframes ambientDrift {
             0% { transform: translateY(0); }
@@ -57,7 +89,7 @@
             margin-left: -110vmax;
             background: repeating-conic-gradient(
                 from 0deg,
-                rgba(255, 255, 255, 0.24) 0deg 10deg,
+                rgba(255, 255, 255, 0.28) 0deg 10deg,
                 transparent 10deg 20deg
             );
             animation: spinBurst 2.2s linear infinite;
@@ -85,25 +117,58 @@
             80% { transform: translate(4px, 3px) rotate(0.8deg); }
         }
 
-        /* --- パック待機アニメーション＆画像馴染ませ処理 --- */
+        /* --- パック待機アニメーション＆縦長パック専用スタイリング --- */
         .pack-idle {
             animation: floatPack 3.2s ease-in-out infinite;
-            filter: drop-shadow(0 18px 36px rgba(236, 72, 153, 0.45));
         }
         @keyframes floatPack {
             0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-10px) rotate(0.8deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
         }
 
-        /* 横長背景付きパック画像の四隅を自然に溶け込ませる */
-        .pack-photo-blend {
-            width: 86vw;
-            max-width: 370px;
-            border-radius: 24px;
-            object-fit: cover;
-            -webkit-mask-image: radial-gradient(ellipse 92% 90% at 50% 50%, #000000 72%, transparent 100%);
-            mask-image: radial-gradient(ellipse 92% 90% at 50% 50%, #000000 72%, transparent 100%);
-            box-shadow: 0 0 45px rgba(244, 114, 182, 0.35);
+        .pack-frame {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow:
+                0 22px 45px rgba(0, 0, 0, 0.6),
+                0 0 32px rgba(255, 255, 255, 0.55);
+        }
+
+        /* 未開封パックのビニール反射光沢 */
+        .pack-frame::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -75%;
+            width: 50%;
+            height: 200%;
+            background: linear-gradient(
+                to right,
+                transparent 0%,
+                rgba(255, 255, 255, 0.42) 50%,
+                transparent 100%
+            );
+            transform: rotate(24deg);
+            animation: packGloss 3.6s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes packGloss {
+            0% { left: -75%; }
+            40%, 100% { left: 155%; }
+        }
+
+        .pack-card-img {
+            height: 46dvh;
+            max-height: 365px;
+            width: auto;
+            max-width: 66vw;
+            object-fit: contain;
+            display: block;
+            border-radius: 10px;
         }
 
         /* --- 3. 光の昇格演出（1.5倍速：1.6秒で青→赤→金→極光） --- */
@@ -114,7 +179,7 @@
         }
         @keyframes packEscalate {
             0% {
-                filter: drop-shadow(0 0 15px rgba(59, 130, 246, 0.85)) brightness(1.1);
+                filter: drop-shadow(0 0 15px rgba(59, 130, 246, 0.9)) brightness(1.1);
                 transform: scale(1) rotate(0deg);
             }
             35% {
@@ -525,31 +590,45 @@
 </head>
 <body id="main-body" class="flex flex-col items-center justify-center relative">
 
+    <!-- 神々しい背景レイヤー（GitHubアップロード済みファイル） -->
+    <div id="bg-scene" class="bg-scene-wrapper">
+        <img id="bg-scene-img"
+             src="D8A01BF8-3749-401D-B9E8-57EA44EDFF6A.png"
+             alt=""
+             class="bg-scene-image"
+             onerror="this.style.display='none'">
+        <div class="bg-vignette"></div>
+    </div>
+
     <div class="bg-ambient"></div>
     <div id="sunburst" class="sunburst"></div>
     <canvas id="particle-canvas"></canvas>
 
     <!-- 上部ステータスバー（図鑑＆サウンド切替） -->
     <div id="top-bar" class="fixed top-0 left-0 right-0 z-30 flex items-center justify-between px-4 pt-4 pb-2 pointer-events-none">
-        <button id="dex-btn" class="pointer-events-auto flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-bold text-white/90 active:scale-95 transition">
+        <button id="dex-btn" class="pointer-events-auto flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-black/40 backdrop-blur-md border border-white/25 text-xs font-bold text-white shadow-lg active:scale-95 transition">
             <span>📖 図鑑</span>
             <span id="dex-count" class="text-amber-300">0/10</span>
         </button>
-        <button id="sound-btn" class="pointer-events-auto flex items-center justify-center w-9 h-9 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-sm active:scale-95 transition" aria-label="サウンド切替">
+        <button id="sound-btn" class="pointer-events-auto flex items-center justify-center w-9 h-9 rounded-full bg-black/40 backdrop-blur-md border border-white/25 text-sm shadow-lg active:scale-95 transition" aria-label="サウンド切替">
             🔊
         </button>
     </div>
 
     <!-- ガチャ初期画面 -->
     <div id="start-screen" class="flex flex-col items-center justify-center w-full h-full absolute inset-0 z-20 px-4">
-        <div class="text-xs font-bold tracking-[0.28em] text-pink-300/85 mb-4 uppercase">Litera Quote Pack</div>
+        <div class="text-xs font-black tracking-[0.28em] text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] mb-4 uppercase">
+            Litera Quote Pack
+        </div>
         
-        <!-- パック画像（GitHubアップロード済みファイル名に完全一致） -->
-        <div id="pack-container" class="relative mb-9 flex items-center justify-center">
-            <img id="pack-image"
-                 src="file_000000002598820bbc7fa7c0c7ca7cd3.png"
-                 alt="Litera Pack"
-                 class="pack-photo-blend pack-idle">
+        <!-- 縦長パック単体画像（GitHubアップロード済みファイル名に完全一致） -->
+        <div id="pack-container" class="relative mb-8 flex items-center justify-center">
+            <div id="pack-frame" class="pack-frame pack-idle">
+                <img id="pack-image"
+                     src="HEIF画像.jpeg"
+                     alt="Litera Pack"
+                     class="pack-card-img">
+            </div>
             
             <!-- 画像が見つからない場合の予備パック -->
             <div id="fallback-pack" style="display: none;" class="w-56 h-80 rounded-xl bg-gradient-to-b from-pink-400 via-rose-500 to-pink-600 p-4 flex-col justify-between border-2 border-pink-200/70 shadow-2xl pack-idle relative overflow-hidden">
@@ -565,7 +644,7 @@
             </div>
         </div>
 
-        <button id="draw-btn" class="btn-shine px-12 py-4 bg-gradient-to-r from-indigo-500 via-purple-600 to-pink-600 rounded-full text-xl sm:text-2xl font-black tracking-wider shadow-[0_0_30px_rgba(168,85,247,0.65)] active:scale-95 transition-transform border border-white/40">
+        <button id="draw-btn" class="btn-shine px-12 py-4 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 rounded-full text-xl sm:text-2xl font-black tracking-wider shadow-[0_10px_32px_rgba(0,0,0,0.65),0_0_28px_rgba(236,72,153,0.75)] active:scale-95 transition-transform border-2 border-white/60">
             1回引く
         </button>
     </div>
@@ -603,7 +682,7 @@
             </div>
         </div>
         <div class="text-center space-y-2">
-            <div class="text-[11px] text-slate-400">カードを指でなぞると立体的に傾きます</div>
+            <div class="text-[11px] text-slate-300">カードを指でなぞると立体的に傾きます</div>
             <button id="next-draw-btn" class="px-8 py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-sm font-bold text-white tracking-wider active:scale-95 transition">
                 もう一度引く
             </button>
@@ -632,13 +711,13 @@
 
     <script>
         // =========================================================================
-        // 🖼️ パック画像のファイル名リスト（GitHubの実ファイル名を最優先に設定）
+        // 🖼️ パック画像・背景画像のファイル名設定（GitHub実ファイルに完全対応）
         // =========================================================================
         const PACK_IMAGE_CANDIDATES = [
-            'file_000000002598820bbc7fa7c0c7ca7cd3.png',
+            'HEIF画像.jpeg',
+            encodeURI('HEIF画像.jpeg'),
             'pack.png',
-            'pack.jpg',
-            'file_0000000061ec820bb7037ec50004f02e.png'
+            'pack.jpeg'
         ];
 
         // =========================================================================
@@ -731,9 +810,11 @@
         // 以下、システム・演出・効果音エンジン（変更不要）
         // =========================================================================
         const mainBody = document.getElementById('main-body');
+        const bgScene = document.getElementById('bg-scene');
         const sunburst = document.getElementById('sunburst');
         const startScreen = document.getElementById('start-screen');
         const packContainer = document.getElementById('pack-container');
+        const packFrame = document.getElementById('pack-frame');
         const packImage = document.getElementById('pack-image');
         const fallbackPack = document.getElementById('fallback-pack');
         const drawBtn = document.getElementById('draw-btn');
@@ -760,7 +841,7 @@
             if (candidateIndex < PACK_IMAGE_CANDIDATES.length) {
                 packImage.src = PACK_IMAGE_CANDIDATES[candidateIndex];
             } else {
-                packImage.style.display = 'none';
+                packFrame.style.display = 'none';
                 fallbackPack.style.display = 'flex';
             }
         });
@@ -1019,7 +1100,8 @@
             drawBtn.style.visibility = 'hidden';
             topBar.style.opacity = '0';
 
-            // 集中線・画面揺れ・光の昇格スタート
+            // 背景ブースト・集中線・画面揺れ・光の昇格スタート
+            bgScene.classList.add('bg-boost');
             sunburst.classList.add('show-sunburst');
             mainBody.classList.add('screen-shake');
             packContainer.classList.add('pack-escalation');
@@ -1041,6 +1123,7 @@
             if (resultCard.type === 'horror') {
                 setTimeout(() => {
                     hideCutIn();
+                    bgScene.classList.remove('bg-boost');
                     sunburst.classList.remove('show-sunburst');
                     mainBody.classList.remove('screen-shake');
                     packContainer.style.visibility = 'hidden';
@@ -1067,6 +1150,7 @@
                 packContainer.style.visibility = 'hidden';
 
                 setTimeout(() => {
+                    bgScene.classList.remove('bg-boost');
                     sunburst.classList.remove('show-sunburst');
                     showCard(resultCard, isNew);
                 }, 200);
@@ -1181,6 +1265,7 @@
             isAnimating = false;
             canDismissResult = false;
             hideCutIn();
+            bgScene.classList.remove('bg-boost');
             packContainer.classList.remove('pack-escalation');
             packContainer.style.visibility = 'visible';
             flash.classList.remove('play-flash');
