@@ -209,7 +209,6 @@
             align-items: center;
             font-family: 'Noto Serif JP', serif;
         }
-        /* 一瞬の走査線ノイズ */
         .glitch-noise {
             position: absolute;
             inset: 0;
@@ -640,8 +639,7 @@
         //     'holo'    -> 虹色ホログラムSR
         //     'fakeout' -> 「ガンガンガンガンッ」確定演出からのN落ち
         //     'normal'  -> 通常N
-        // ・text   : カードに表示する文字（改行したい場所には 
- を入れる）
+        // ・text   : カードに表示する文字（改行したい場所には \n を入れる）
         // ・weight : 出やすさの重み（8以上に設定中）
         // =========================================================================
         const gachaPool = [
@@ -657,19 +655,14 @@
                 id: 'ur_psycho',
                 rarity: 'UR',
                 type: 'psycho',
-                text: '今日のテストどうだった？
-これ👍️？ これ👎️？
-これの人はいないよね
-（※スッ…と
-親指で首を切るポーズ）？',
+                text: '今日のテストどうだった？\nこれ👍️？ これ👎️？\nこれの人はいないよね\n（※スッ…と\n親指で首を切るポーズ）？',
                 weight: 8
             },
             {
                 id: 'ur_jitsukawa',
                 rarity: 'UR',
                 type: 'gold',
-                text: '実川？
-誰だこれ',
+                text: '実川？\n誰だこれ',
                 weight: 8
             },
 
@@ -692,8 +685,7 @@
                 id: 'sr_hajimeyou',
                 rarity: 'SR',
                 type: 'holo',
-                text: 'それじゃあ
-始めよぉう',
+                text: 'それじゃあ\n始めよぉう',
                 weight: 10
             },
 
@@ -702,25 +694,21 @@
                 id: 'n_meshi',
                 rarity: 'N',
                 type: 'fakeout', // 確定演出からのN落ち！
-                text: '飯がまずくなる
-だろぉ！！',
+                text: '飯がまずくなる\nだろぉ！！',
                 weight: 10
             },
             {
                 id: 'n_atamawarui',
                 rarity: 'N',
                 type: 'normal',
-                text: 'お前ら
-頭悪いな！！',
+                text: 'お前ら\n頭悪いな！！',
                 weight: 12
             },
             {
                 id: 'n_machigae',
                 rarity: 'N',
                 type: 'normal',
-                text: 'これわりと
-間違えやすいので
-気をつけて',
+                text: 'これわりと\n間違えやすいので\n気をつけて',
                 weight: 12
             },
             {
@@ -732,8 +720,7 @@
             },
 
             /* ▼▼▼ 新しいネタを追加する時は、下の行の // を消してコピー ▼▼▼ */
-            // { id: 'n_new1', rarity: 'N', type: 'normal', text: '新しい名言を
-ここに入力', weight: 10 },
+            // { id: 'n_new1', rarity: 'N', type: 'normal', text: '新しい名言を\nここに入力', weight: 10 },
             /* ▲▲▲ ---------------------------------------------------- ▲▲▲ */
         ];
 
@@ -1072,8 +1059,7 @@
             }
 
             // 文字の長さに応じてフォントサイズクラスを自動最適化
-            const plainLen = card.text.replace(/
-/g, '').length;
+            const plainLen = card.text.replace(/\n/g, '').length;
             cardText.className = 'card-text';
             if (plainLen >= 22) {
                 cardText.classList.add('long-text');
@@ -1180,8 +1166,7 @@
                 row.innerHTML = `
                     <span class="px-2 py-0.5 rounded text-xs font-black border ${badgeColor} shrink-0">${item.rarity}</span>
                     <div class="text-sm font-bold ${unlocked ? 'text-white' : 'text-slate-600'} leading-snug">
-                        ${unlocked ? item.text.replace(/
-/g, ' ') : '？？？？？？'}
+                        ${unlocked ? item.text.replace(/\n/g, ' ') : '？？？？？？'}
                     </div>
                 `;
                 dexList.appendChild(row);
