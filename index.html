@@ -97,12 +97,12 @@
 
         /* 横長背景付きパック画像の四隅を自然に溶け込ませる */
         .pack-photo-blend {
-            width: 84vw;
-            max-width: 360px;
+            width: 86vw;
+            max-width: 370px;
             border-radius: 24px;
             object-fit: cover;
-            -webkit-mask-image: radial-gradient(ellipse 90% 88% at 50% 50%, #000000 68%, transparent 100%);
-            mask-image: radial-gradient(ellipse 90% 88% at 50% 50%, #000000 68%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 92% 90% at 50% 50%, #000000 72%, transparent 100%);
+            mask-image: radial-gradient(ellipse 92% 90% at 50% 50%, #000000 72%, transparent 100%);
             box-shadow: 0 0 45px rgba(244, 114, 182, 0.35);
         }
 
@@ -544,10 +544,10 @@
     <div id="start-screen" class="flex flex-col items-center justify-center w-full h-full absolute inset-0 z-20 px-4">
         <div class="text-xs font-bold tracking-[0.28em] text-pink-300/85 mb-4 uppercase">Litera Quote Pack</div>
         
-        <!-- パック画像（自動フォールバック対応） -->
+        <!-- パック画像（GitHubアップロード済みファイル名に完全一致） -->
         <div id="pack-container" class="relative mb-9 flex items-center justify-center">
             <img id="pack-image"
-                 src="pack.png"
+                 src="file_000000002598820bbc7fa7c0c7ca7cd3.png"
                  alt="Litera Pack"
                  class="pack-photo-blend pack-idle">
             
@@ -632,13 +632,12 @@
 
     <script>
         // =========================================================================
-        // 🖼️ パック画像のファイル名設定
-        // GitHubに置いた画像ファイル名に合わせてここを変更できます（標準は 'pack.png'）
+        // 🖼️ パック画像のファイル名リスト（GitHubの実ファイル名を最優先に設定）
         // =========================================================================
         const PACK_IMAGE_CANDIDATES = [
+            'file_000000002598820bbc7fa7c0c7ca7cd3.png',
             'pack.png',
             'pack.jpg',
-            'pack.jpeg',
             'file_0000000061ec820bb7037ec50004f02e.png'
         ];
 
@@ -754,7 +753,7 @@
         const canvas = document.getElementById('particle-canvas');
         const ctx = canvas.getContext('2d');
 
-        // パック画像の候補順読み込み（存在しない場合は次の候補へフォールバック）
+        // パック画像の候補順読み込み
         let candidateIndex = 0;
         packImage.addEventListener('error', () => {
             candidateIndex++;
@@ -1029,7 +1028,6 @@
             if (resultCard.type === 'fakeout') {
                 setTimeout(() => {
                     cutIn.style.display = 'block';
-                    // リフローを強制してアニメーションを確実に再生
                     void cutIn.offsetWidth;
                     cutIn.classList.add('show-cut-in');
                     playCutInSE();
@@ -1159,7 +1157,6 @@
             }
         });
 
-        // PCマウスでの傾け確認用
         cardTiltWrapper.addEventListener('mousemove', (e) => {
             handleTilt(e.clientX, e.clientY);
         });
@@ -1167,7 +1164,6 @@
             cardTiltWrapper.style.transform = 'rotateX(0deg) rotateY(0deg)';
         });
 
-        // 「もう一度引く」ボタン＆背景タップ（カード傾け直後の誤爆は完全ブロック）
         nextDrawBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             if (canDismissResult) resetGacha();
@@ -1175,7 +1171,6 @@
 
         resultScreen.addEventListener('click', (e) => {
             if (!canDismissResult) return;
-            // カード本体の上をタップ・ドラッグした時は閉じない（傾け操作専用）
             if (cardTiltWrapper.contains(e.target)) return;
             if (Date.now() - lastDragTimestamp < 350) return;
             resetGacha();
