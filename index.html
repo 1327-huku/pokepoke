@@ -186,10 +186,10 @@
         }
 
         .pack-card-img {
-            height: 45dvh;
-            max-height: 360px;
+            height: 46dvh;
+            max-height: 370px;
             width: auto;
-            max-width: 68vw;
+            max-width: 70vw;
             object-fit: contain;
             display: block;
             filter:
@@ -375,7 +375,7 @@
             pointer-events: none;
         }
 
-        /* --- カード背後の360度全方向後光オーラ（3D空間の外に分離して左右均等に発光！） --- */
+        /* --- カード背後の360度全方向後光オーラ（3D空間の外に分離して左右均等に発光） --- */
         .card-aura-rays {
             position: fixed;
             top: 46%;
@@ -491,6 +491,23 @@
             overflow: hidden;
             isolation: isolate;
         }
+        .card-inner.is-image-card {
+            padding: 3px;
+        }
+
+        /* No.02 専用画像レイヤー */
+        .card-custom-img {
+            position: absolute;
+            inset: 3px;
+            width: calc(100% - 6px);
+            height: calc(100% - 6px);
+            object-fit: cover;
+            object-position: center;
+            border-radius: 21px;
+            z-index: 3;
+            display: none;
+            pointer-events: none;
+        }
 
         /* カード表面のダイナミック反射グレア（指で動く） */
         .card-glare {
@@ -532,7 +549,7 @@
             45%, 100% { left: 140%; }
         }
 
-        /* --- 洗練されたインナーパネル（Safariの半分透けバグを防ぐソリッド＆リッチ層） --- */
+        /* --- 洗練されたインナーパネル --- */
         .glass-frame {
             position: absolute;
             inset: 11px;
@@ -594,19 +611,19 @@
         .quote-watermark {
             position: absolute;
             font-family: 'Cinzel', Georgia, serif;
-            font-size: 5.5rem;
+            font-size: 5rem;
             line-height: 1;
-            opacity: 0.11;
+            opacity: 0.09;
             pointer-events: none;
             user-select: none;
         }
         .quote-wm-open {
-            top: -4px;
-            left: 2px;
+            top: 4px;
+            left: 4px;
         }
         .quote-wm-close {
-            bottom: -24px;
-            right: 2px;
+            bottom: -14px;
+            right: 4px;
         }
 
         /* 名言テキスト本体（文字数に応じた4段階の黄金バランス） */
@@ -619,26 +636,22 @@
             overflow-wrap: anywhere;
             text-align: center;
         }
-        /* 1〜5文字：「1234」「消して」→ 超大胆・主役サイズ */
         .card-text.size-hero {
             font-size: clamp(2.5rem, 11.5vw, 3.4rem);
             line-height: 1.2;
             letter-spacing: 0.08em;
             padding-left: 0.08em;
         }
-        /* 6〜13文字：「リテラリテラ」「場合分けします」「実川？誰だこれ」 */
         .card-text.size-short {
             font-size: clamp(1.7rem, 7.6vw, 2.3rem);
             line-height: 1.38;
             letter-spacing: 0.04em;
         }
-        /* 14〜26文字：「それじゃあ始めよぉう」「飯がまずくなるだろぉ！！」など */
         .card-text.size-medium {
             font-size: clamp(1.32rem, 5.8vw, 1.72rem);
             line-height: 1.48;
             letter-spacing: 0.02em;
         }
-        /* 27文字以上：「今日のテストどうだった？...」 */
         .card-text.size-long {
             font-size: clamp(1.02rem, 4.4vw, 1.26rem);
             line-height: 1.52;
@@ -683,7 +696,7 @@
             justify-content: center;
         }
 
-        /* --- レアリティ別カラー（不透明リッチグラデーションで完全に左右均一） --- */
+        /* --- レアリティ別カラー --- */
         .rarity-N {
             background: linear-gradient(145deg, #f8fafc 0%, #cbd5e1 50%, #94a3b8 100%);
             color: #1e293b;
@@ -880,18 +893,22 @@
             </div>
         </div>
 
-        <!-- 1回引く＆10連引くボタン -->
-        <div id="btn-group" class="flex items-center justify-center gap-3 w-full max-w-sm">
-            <button id="draw-btn" class="btn-shine flex-1 py-3.5 px-4 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 rounded-full text-lg sm:text-xl font-black tracking-wider shadow-[0_10px_28px_rgba(0,0,0,0.45),0_0_24px_rgba(236,72,153,0.7)] active:scale-95 transition-transform border-2 border-white/75">
-                1回引く
-            </button>
-            <button id="draw-10-btn" class="btn-shine flex-1 py-3.5 px-4 bg-gradient-to-r from-amber-500 via-orange-500 to-rose-600 rounded-full text-lg sm:text-xl font-black tracking-wider shadow-[0_10px_28px_rgba(0,0,0,0.45),0_0_28px_rgba(245,158,11,0.85)] active:scale-95 transition-transform border-2 border-amber-200">
-                10連引く
+        <!-- メインの単発ボタン -->
+        <div id="btn-group" class="flex items-center justify-center w-full max-w-[260px]">
+            <button id="draw-btn" class="btn-shine w-full py-3.5 px-8 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 rounded-full text-xl font-black tracking-wider shadow-[0_10px_28px_rgba(0,0,0,0.45),0_0_26px_rgba(236,72,153,0.75)] active:scale-95 transition-transform border-2 border-white/80">
+                パックを引く
             </button>
         </div>
         <div id="tap-hint" class="mt-2.5 text-[11px] font-bold text-white/90 drop-shadow-[0_1px_4px_rgba(0,0,0,0.75)]">
-            パック直接タップでも1回開封！
+            パック直接タップでも開封！
         </div>
+
+        <!-- 全10種コンプリート後のみ、ホーム画面の右下端に控えめに出現する10連ボタン -->
+        <button id="draw-10-btn"
+                style="display: none;"
+                class="fixed bottom-4 right-4 z-30 px-3 py-1.5 rounded-full bg-slate-900/45 hover:bg-slate-900/65 backdrop-blur-md border border-amber-300/45 text-[11px] font-bold tracking-wider text-amber-200/90 shadow-md active:scale-95 transition">
+            ✦ 10連
+        </button>
     </div>
 
     <!-- 確定演出カットイン（帯ごと左→右へ抜けて消える） -->
@@ -911,7 +928,6 @@
 
     <!-- 1枚カード結果画面（左右均等の360度後光オーラ＋オシャレカードデザイン） -->
     <div id="result-screen" class="card-container w-full h-full absolute inset-0 flex-col items-center justify-center px-4">
-        <!-- 3Dチルトの外側に配置することでSafariの半分欠けを完全に防止 -->
         <div id="card-aura-rays" class="card-aura-rays"></div>
 
         <div id="new-badge" class="relative z-10 hidden mb-2.5 px-3.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-xs font-black tracking-widest animate-bounce shadow-lg">
@@ -921,8 +937,12 @@
         <div id="card-tilt-wrapper" class="card-wrapper mb-5">
             <div id="card" class="card-body">
                 <div id="card-bg" class="card-inner">
+                    <!-- No.02 専用アップロード画像 -->
+                    <img id="card-custom-img" class="card-custom-img" alt="No.02 UR Card">
+
                     <div class="card-glare" id="card-glare"></div>
-                    <div class="glass-frame">
+
+                    <div id="card-glass-frame" class="glass-frame">
                         <!-- 四隅の繊細な装飾 -->
                         <span class="corner-ornament corner-tl"></span>
                         <span class="corner-ornament corner-tr"></span>
@@ -980,7 +1000,7 @@
                 戻る
             </button>
             <button id="ten-again-btn" class="btn-shine flex-1 py-3 px-5 rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-rose-600 border-2 border-amber-200 text-sm font-black text-white tracking-wider shadow-lg active:scale-95 transition">
-                もう10連引く！
+                もう10連引く
             </button>
         </div>
     </div>
@@ -1017,13 +1037,20 @@
 
     <script>
         // =========================================================================
-        // 🖼️ パック画像ファイル名設定（GitHubの切り抜き透過PNG「被写体.png」対応）
+        // 🖼️ 画像ファイル名設定
         // =========================================================================
         const PACK_IMAGE_CANDIDATES = [
             '被写体.png',
             encodeURI('被写体.png'),
             'HEIF画像.jpeg',
             encodeURI('HEIF画像.jpeg')
+        ];
+
+        const NO2_IMAGE_CANDIDATES = [
+            'IMG_4887.jpeg',
+            'img_4887.jpeg',
+            'IMG_4887.JPG',
+            'IMG_4887.png'
         ];
 
         // =========================================================================
@@ -1044,6 +1071,7 @@
                 no: '02',
                 rarity: 'UR',
                 type: 'psycho',
+                customImages: NO2_IMAGE_CANDIDATES,
                 text: '今日のテストどうだった？\nこれ👍️？ これ👎️？\nこれの人はいないよね\n（※スッ…と\n親指で首を切るポーズ）？',
                 weight: 8
             },
@@ -1147,6 +1175,8 @@
         const cardAuraRays = document.getElementById('card-aura-rays');
         const cardBody = document.getElementById('card');
         const cardBg = document.getElementById('card-bg');
+        const cardCustomImg = document.getElementById('card-custom-img');
+        const cardGlassFrame = document.getElementById('card-glass-frame');
         const cardGlare = document.getElementById('card-glare');
         const cardNumber = document.getElementById('card-number');
         const cardText = document.getElementById('card-text');
@@ -1210,10 +1240,24 @@
             updateDexCounter();
         }
 
+        function isDexCompleted() {
+            const validUnlocked = saveData.unlocked.filter(id => gachaPool.some(c => c.id === id));
+            return validUnlocked.length >= gachaPool.length;
+        }
+
+        function updateTenButtonVisibility() {
+            if (!isAnimating && isDexCompleted()) {
+                draw10Btn.style.display = 'inline-flex';
+            } else {
+                draw10Btn.style.display = 'none';
+            }
+        }
+
         function updateDexCounter() {
             const validUnlocked = saveData.unlocked.filter(id => gachaPool.some(c => c.id === id));
             dexCount.textContent = `${validUnlocked.length}/${gachaPool.length}`;
             topTotalDraws.textContent = saveData.totalDraws;
+            updateTenButtonVisibility();
         }
         updateDexCounter();
 
@@ -1481,6 +1525,7 @@
 
             btnGroup.style.visibility = 'hidden';
             tapHint.style.visibility = 'hidden';
+            draw10Btn.style.display = 'none';
             topBar.style.opacity = '0';
 
             bgScene.classList.add('bg-boost');
@@ -1542,7 +1587,7 @@
             }, 1150);
         }
 
-        // --- 10連ガチャ実行フロー ---
+        // --- 10連ガチャ実行フロー（全10種コンプリート後の特典） ---
         function startTenDraw() {
             if (isAnimating) return;
             isAnimating = true;
@@ -1581,6 +1626,7 @@
 
             btnGroup.style.visibility = 'hidden';
             tapHint.style.visibility = 'hidden';
+            draw10Btn.style.display = 'none';
             topBar.style.opacity = '0';
 
             bgScene.classList.add('bg-boost');
@@ -1664,7 +1710,38 @@
         tenAgainBtn.addEventListener('click', startTenDraw);
         tenBackBtn.addEventListener('click', resetGacha);
 
-        // --- カード描画（1枚拡大表示・文字サイズ＆配置の黄金最適化） ---
+        // --- カード描画（No.02専用画像対応＋文字サイズ黄金最適化） ---
+        function applyCardTextFallback(card) {
+            cardBg.classList.remove('is-image-card');
+            cardCustomImg.style.display = 'none';
+            cardGlassFrame.style.display = 'flex';
+
+            const cardNoStr = card.no || '01';
+            cardNumber.textContent = `No.${cardNoStr} / ${String(gachaPool.length).padStart(2, '0')}`;
+
+            const plainLen = card.text.replace(/\n/g, '').length;
+            cardText.className = 'card-text';
+            if (plainLen <= 5) {
+                cardText.classList.add('size-hero');
+            } else if (plainLen <= 13) {
+                cardText.classList.add('size-short');
+            } else if (plainLen <= 26) {
+                cardText.classList.add('size-medium');
+            } else {
+                cardText.classList.add('size-long');
+            }
+
+            cardText.textContent = card.text;
+
+            if (card.rarity === 'UR') {
+                cardRarity.textContent = '★ UR ★';
+            } else if (card.rarity === 'SR') {
+                cardRarity.textContent = '✦ SR ✦';
+            } else {
+                cardRarity.textContent = 'N';
+            }
+        }
+
         function showCard(card, isNew, fromTenOrDex = false) {
             hideCutIn();
             returnToTenAfterSingle = fromTenOrDex;
@@ -1704,32 +1781,26 @@
                 cardBg.classList.add(`rarity-${card.rarity}`);
             }
 
-            // カード番号表記
-            const cardNoStr = card.no || '01';
-            cardNumber.textContent = `No.${cardNoStr} / ${String(gachaPool.length).padStart(2, '0')}`;
+            // No.02 など専用画像が設定されている場合
+            if (card.customImages && card.customImages.length > 0) {
+                let imgIdx = 0;
+                cardBg.classList.add('is-image-card');
+                cardGlassFrame.style.display = 'none';
+                cardCustomImg.style.display = 'block';
 
-            // 文字数に応じた4段階の黄金タイポグラフィ判定
-            const plainLen = card.text.replace(/\n/g, '').length;
-            cardText.className = 'card-text';
-            if (plainLen <= 5) {
-                cardText.classList.add('size-hero');
-            } else if (plainLen <= 13) {
-                cardText.classList.add('size-short');
-            } else if (plainLen <= 26) {
-                cardText.classList.add('size-medium');
+                cardCustomImg.onerror = () => {
+                    imgIdx++;
+                    if (imgIdx < card.customImages.length) {
+                        cardCustomImg.src = card.customImages[imgIdx];
+                    } else {
+                        cardCustomImg.onerror = null;
+                        applyCardTextFallback(card);
+                    }
+                };
+                cardCustomImg.src = card.customImages[0];
             } else {
-                cardText.classList.add('size-long');
-            }
-
-            cardText.textContent = card.text;
-
-            // レアリティエンブレム表記
-            if (card.rarity === 'UR') {
-                cardRarity.textContent = '★ UR ★';
-            } else if (card.rarity === 'SR') {
-                cardRarity.textContent = '✦ SR ✦';
-            } else {
-                cardRarity.textContent = 'N';
+                cardCustomImg.onerror = null;
+                applyCardTextFallback(card);
             }
 
             nextDrawBtn.textContent = fromTenOrDex ? '一覧へ戻る' : 'もう1回引く';
@@ -1858,6 +1929,7 @@
             btnGroup.style.visibility = 'visible';
             tapHint.style.visibility = 'visible';
             topBar.style.opacity = '1';
+            updateTenButtonVisibility();
             ctx.clearRect(0, 0, canvas.width, canvas.height);
         }
 
@@ -1867,8 +1939,11 @@
             const pct = Math.round((validCount / gachaPool.length) * 100);
             dexStats.textContent = `累計ガチャ回数: ${saveData.totalDraws}回 / 達成率: ${pct}%`;
             dexProgressBar.style.width = `${pct}%`;
-            if (validCount === gachaPool.length) dexCompleteBadge.classList.remove('hidden');
-            else dexCompleteBadge.classList.add('hidden');
+            if (validCount === gachaPool.length) {
+                dexCompleteBadge.classList.remove('hidden');
+            } else {
+                dexCompleteBadge.classList.add('hidden');
+            }
 
             dexList.innerHTML = '';
 
