@@ -40,17 +40,16 @@
             height: 100%;
             object-fit: cover;
             object-position: center;
-            animation: bgBreath 10s ease-in-out infinite;
-            transition: transform 1.6s cubic-bezier(0.4, 0, 0.2, 1), filter 1.6s ease;
+            animation: bgBreath 9s ease-in-out infinite;
+            transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), filter 1.15s ease;
         }
         @keyframes bgBreath {
             0%, 100% { transform: scale(1.02); filter: brightness(1); }
-            50% { transform: scale(1.07); filter: brightness(1.12); }
+            50% { transform: scale(1.08); filter: brightness(1.14); }
         }
-        /* ガチャ抽選時の背景ブースト */
         .bg-boost .bg-scene-image {
-            transform: scale(1.22) !important;
-            filter: brightness(1.55) saturate(1.3) !important;
+            transform: scale(1.26) !important;
+            filter: brightness(1.65) saturate(1.35) !important;
         }
 
         /* --- 背景の浮遊パーティクル --- */
@@ -58,18 +57,18 @@
             position: fixed;
             inset: 0;
             background-image: 
-                radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.65), transparent),
-                radial-gradient(2px 2px at 80% 20%, rgba(253,224,71,0.7), transparent),
-                radial-gradient(3px 3px at 40% 70%, rgba(255,255,255,0.55), transparent),
-                radial-gradient(2px 2px at 75% 80%, rgba(250,204,21,0.65), transparent);
-            background-size: 240px 240px;
-            animation: ambientDrift 16s linear infinite;
+                radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.75), transparent),
+                radial-gradient(2.5px 2.5px at 80% 20%, rgba(253,224,71,0.85), transparent),
+                radial-gradient(3px 3px at 40% 70%, rgba(255,255,255,0.65), transparent),
+                radial-gradient(2px 2px at 75% 80%, rgba(250,204,21,0.75), transparent);
+            background-size: 220px 220px;
+            animation: ambientDrift 12s linear infinite;
             pointer-events: none;
             z-index: 1;
         }
         @keyframes ambientDrift {
             0% { transform: translateY(0); }
-            100% { transform: translateY(-240px); }
+            100% { transform: translateY(-220px); }
         }
 
         /* --- 1. ド派手な回転集中線（サンバースト） --- */
@@ -77,20 +76,20 @@
             position: fixed;
             top: 50%;
             left: 50%;
-            width: 220vmax;
-            height: 220vmax;
-            margin-top: -110vmax;
-            margin-left: -110vmax;
+            width: 240vmax;
+            height: 240vmax;
+            margin-top: -120vmax;
+            margin-left: -120vmax;
             background: repeating-conic-gradient(
                 from 0deg,
-                rgba(255, 255, 255, 0.28) 0deg 10deg,
-                transparent 10deg 20deg
+                rgba(255, 255, 255, 0.34) 0deg 8deg,
+                transparent 8deg 18deg
             );
-            animation: spinBurst 2.2s linear infinite;
+            animation: spinBurst 1.6s linear infinite;
             opacity: 0;
             pointer-events: none;
             z-index: 5;
-            transition: opacity 0.2s ease;
+            transition: opacity 0.15s ease;
         }
         .show-sunburst {
             opacity: 1;
@@ -101,90 +100,131 @@
 
         /* --- 2. 画面全体の激しいシェイク --- */
         .screen-shake {
-            animation: globalShake 0.2s ease-in-out infinite;
+            animation: globalShake 0.16s ease-in-out infinite;
         }
         @keyframes globalShake {
             0%, 100% { transform: translate(0, 0) rotate(0deg); }
-            20% { transform: translate(-5px, 4px) rotate(-1.2deg); }
-            40% { transform: translate(5px, -4px) rotate(1.2deg); }
-            60% { transform: translate(-4px, -3px) rotate(-0.8deg); }
-            80% { transform: translate(4px, 3px) rotate(0.8deg); }
+            20% { transform: translate(-6px, 5px) rotate(-1.5deg); }
+            40% { transform: translate(6px, -5px) rotate(1.5deg); }
+            60% { transform: translate(-5px, -4px) rotate(-1deg); }
+            80% { transform: translate(5px, 4px) rotate(1deg); }
         }
 
-        /* --- パック待機アニメーション＆縦長パック専用スタイリング --- */
+        /* --- パック背後の神聖魔法陣オーラ --- */
+        .divine-halo {
+            position: absolute;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            border: 2px dashed rgba(253, 224, 71, 0.55);
+            box-shadow: 0 0 45px rgba(250, 204, 21, 0.35), inset 0 0 35px rgba(255, 255, 255, 0.25);
+            animation: haloSpin 14s linear infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .divine-halo::before {
+            content: "";
+            position: absolute;
+            inset: 18px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+            animation: haloSpinReverse 9s linear infinite;
+        }
+        @keyframes haloSpin {
+            100% { transform: rotate(360deg) scale(1); }
+        }
+        @keyframes haloSpinReverse {
+            100% { transform: rotate(-360deg); }
+        }
+        .pack-escalation .divine-halo {
+            animation: haloTurbo 0.6s linear infinite !important;
+            border-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 0 90px rgba(250, 204, 21, 0.95), inset 0 0 60px rgba(255, 255, 255, 0.8);
+        }
+        @keyframes haloTurbo {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.35); }
+            100% { transform: rotate(360deg) scale(1.6); }
+        }
+
+        /* --- 衝撃波リング（開封時に広がる光の輪） --- */
+        .shockwave-ring {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 60px;
+            height: 60px;
+            margin-top: -30px;
+            margin-left: -30px;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 30px rgba(250, 204, 21, 0.9);
+            pointer-events: none;
+            z-index: 25;
+            animation: shockwaveExpand 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes shockwaveExpand {
+            0% { transform: scale(0.4); opacity: 1; border-width: 6px; }
+            100% { transform: scale(15); opacity: 0; border-width: 1px; }
+        }
+
+        /* --- 透過PNGパック本体＆輪郭沿いの影復活 --- */
         .pack-idle {
-            animation: floatPack 3.2s ease-in-out infinite;
+            animation: floatPack 3s ease-in-out infinite;
         }
         @keyframes floatPack {
             0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-10px) rotate(1deg); }
+            50% { transform: translateY(-10px) rotate(1.2deg); }
         }
 
-        .pack-frame {
+        .pack-cutout-wrapper {
             position: relative;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 0 36px rgba(255, 255, 255, 0.75);
-        }
-
-        /* 未開封パックのビニール反射光沢 */
-        .pack-frame::after {
-            content: "";
-            position: absolute;
-            top: -50%;
-            left: -75%;
-            width: 50%;
-            height: 200%;
-            background: linear-gradient(
-                to right,
-                transparent 0%,
-                rgba(255, 255, 255, 0.42) 50%,
-                transparent 100%
-            );
-            transform: rotate(24deg);
-            animation: packGloss 3.6s ease-in-out infinite;
-            pointer-events: none;
-        }
-        @keyframes packGloss {
-            0% { left: -75%; }
-            40%, 100% { left: 155%; }
+            cursor: pointer;
         }
 
         .pack-card-img {
-            height: 46dvh;
-            max-height: 365px;
+            height: 45dvh;
+            max-height: 360px;
             width: auto;
-            max-width: 66vw;
+            max-width: 68vw;
             object-fit: contain;
             display: block;
-            border-radius: 10px;
+            /* 透過PNGの輪郭にピタッと沿う深い立体影＋神々しい後光 */
+            filter:
+                drop-shadow(0 18px 24px rgba(0, 0, 0, 0.78))
+                drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55))
+                drop-shadow(0 0 24px rgba(255, 255, 255, 0.55));
+            transition: transform 0.2s ease;
+        }
+        .pack-cutout-wrapper:active .pack-card-img {
+            transform: scale(0.96);
         }
 
-        /* --- 3. 光の昇格演出（1.5倍速：1.6秒で青→赤→金→極光） --- */
+        /* --- 3. 光の昇格演出（気持ち短縮：1.15秒で青→赤→金→極光へ一気に昇格！） --- */
         .pack-escalation {
-            animation: packEscalate 1.6s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
+            animation: packEscalate 1.15s cubic-bezier(0.35, 0, 0.2, 1) forwards !important;
             position: relative;
             z-index: 15;
         }
         @keyframes packEscalate {
             0% {
-                filter: drop-shadow(0 0 15px rgba(59, 130, 246, 0.9)) brightness(1.1);
+                filter: drop-shadow(0 0 18px rgba(59, 130, 246, 0.95)) brightness(1.15);
                 transform: scale(1) rotate(0deg);
             }
-            35% {
-                filter: drop-shadow(0 0 38px rgba(239, 68, 68, 0.95)) brightness(1.65);
-                transform: scale(1.12) rotate(-2.5deg);
+            32% {
+                filter: drop-shadow(0 0 42px rgba(239, 68, 68, 1)) brightness(1.75);
+                transform: scale(1.13) rotate(-3deg);
             }
-            70% {
-                filter: drop-shadow(0 0 70px rgba(250, 204, 21, 1)) brightness(2.7);
-                transform: scale(1.24) rotate(2.5deg);
+            68% {
+                filter: drop-shadow(0 0 78px rgba(250, 204, 21, 1)) brightness(2.9);
+                transform: scale(1.26) rotate(3deg);
             }
             100% {
-                filter: drop-shadow(0 0 115px rgba(255, 255, 255, 1)) brightness(5.5);
-                transform: scale(1.38) rotate(0deg);
+                filter: drop-shadow(0 0 130px rgba(255, 255, 255, 1)) brightness(6);
+                transform: scale(1.42) rotate(0deg);
             }
         }
 
@@ -198,10 +238,10 @@
             pointer-events: none;
             display: none;
             padding: 14px 0;
-            background: linear-gradient(90deg, rgba(15,0,5,0.92), rgba(45,0,12,0.96) 50%, rgba(15,0,5,0.92));
+            background: linear-gradient(90deg, rgba(15,0,5,0.94), rgba(65,0,16,0.98) 50%, rgba(15,0,5,0.94));
             border-top: 2px solid #ff1744;
             border-bottom: 2px solid #ff1744;
-            box-shadow: 0 0 30px rgba(255, 23, 68, 0.65);
+            box-shadow: 0 0 35px rgba(255, 23, 68, 0.8);
             transform: translate(-115%, -50%) skewY(-6deg);
             opacity: 0;
         }
@@ -215,26 +255,26 @@
                 -2px -2px 0px #ffffff,
                 2px -2px 0px #ffffff,
                 -2px 2px 0px #ffffff,
-                0 0 24px #ff003c;
+                0 0 26px #ff003c;
             white-space: nowrap;
             letter-spacing: -0.02em;
         }
         .show-cut-in {
             display: block;
-            animation: bannerSlashAcross 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: bannerSlashAcross 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
         @keyframes bannerSlashAcross {
             0% {
                 transform: translate(-115%, -50%) skewY(-6deg);
                 opacity: 0;
             }
-            16% {
-                transform: translate(-4%, -50%) skewY(-6deg);
+            18% {
+                transform: translate(-3%, -50%) skewY(-6deg);
                 opacity: 1;
-                filter: brightness(1.4);
+                filter: brightness(1.45);
             }
             76% {
-                transform: translate(4%, -50%) skewY(-6deg);
+                transform: translate(3%, -50%) skewY(-6deg);
                 opacity: 1;
                 filter: brightness(1);
             }
@@ -254,11 +294,11 @@
             pointer-events: none;
         }
         .play-flash {
-            animation: flashAnim 0.65s ease-out forwards;
+            animation: flashAnim 0.55s ease-out forwards;
         }
         @keyframes flashAnim {
             0% { opacity: 0; }
-            25% { opacity: 1; }
+            22% { opacity: 1; }
             100% { opacity: 0; }
         }
 
@@ -306,7 +346,7 @@
             text-shadow: 0 0 18px rgba(220, 0, 0, 0.75), 0 0 40px rgba(120, 0, 0, 0.5);
         }
         .play-horror .horror-text {
-            animation: fadeHorror 2.6s ease-in 0.75s forwards, horrorPulse 3s ease-in-out 3.35s infinite;
+            animation: fadeHorror 2.2s ease-in 0.55s forwards, horrorPulse 3s ease-in-out 2.75s infinite;
         }
         @keyframes fadeHorror {
             0% { opacity: 0; filter: blur(12px) brightness(0.4); transform: scale(0.92); }
@@ -336,13 +376,58 @@
             pointer-events: none;
         }
 
-        /* --- ポケポケ風 3Dカードデザイン --- */
+        /* --- カード背後の後光オーラ（レアリティ連動） --- */
+        .card-aura-rays {
+            position: absolute;
+            width: 440px;
+            height: 440px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+            animation: spinBurst 8s linear infinite;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .aura-UR {
+            opacity: 0.95;
+            background: repeating-conic-gradient(
+                from 0deg,
+                rgba(253, 224, 71, 0.55) 0deg 12deg,
+                transparent 12deg 24deg
+            );
+            filter: blur(4px);
+        }
+        .aura-SR {
+            opacity: 0.85;
+            background: repeating-conic-gradient(
+                from 0deg,
+                rgba(236, 72, 153, 0.45) 0deg 10deg,
+                rgba(56, 189, 248, 0.45) 10deg 20deg,
+                transparent 20deg 30deg
+            );
+            filter: blur(5px);
+        }
+        .aura-PSYCHO {
+            opacity: 0.95;
+            background: repeating-conic-gradient(
+                from 0deg,
+                rgba(220, 38, 38, 0.65) 0deg 10deg,
+                transparent 10deg 20deg
+            );
+            filter: blur(4px);
+        }
+
+        /* --- ポケポケ風 3Dカードデザイン（影復活＆超豪華発光） --- */
         .card-container {
             perspective: 1200px;
             display: none;
             z-index: 35;
         }
         .card-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             transition: transform 0.08s ease-out;
             transform-style: preserve-3d;
         }
@@ -353,9 +438,31 @@
             border-radius: 22px;
             position: relative;
             transform-style: preserve-3d;
-            animation: flipIn 0.52s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), 0 0 35px rgba(255, 255, 255, 0.55);
+            animation: flipIn 0.48s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            /* カードの立体影を復活 */
+            box-shadow:
+                0 28px 55px rgba(0, 0, 0, 0.68),
+                0 10px 22px rgba(0, 0, 0, 0.45),
+                0 0 36px rgba(255, 255, 255, 0.55);
         }
+        .card-body.glow-UR {
+            box-shadow:
+                0 30px 60px rgba(0, 0, 0, 0.72),
+                0 0 48px rgba(250, 204, 21, 0.9),
+                0 0 85px rgba(253, 224, 71, 0.55);
+        }
+        .card-body.glow-SR {
+            box-shadow:
+                0 28px 55px rgba(0, 0, 0, 0.68),
+                0 0 42px rgba(236, 72, 153, 0.8),
+                0 0 75px rgba(56, 189, 248, 0.5);
+        }
+        .card-body.glow-PSYCHO {
+            box-shadow:
+                0 30px 60px rgba(0, 0, 0, 0.82),
+                0 0 50px rgba(239, 68, 68, 0.95);
+        }
+
         @keyframes flipIn {
             0% { transform: rotateY(90deg) scale(0.55); opacity: 0; }
             100% { transform: rotateY(0deg) scale(1); opacity: 1; }
@@ -381,8 +488,8 @@
             border-radius: 22px;
             background: radial-gradient(
                 circle at var(--mx, 50%) var(--my, 50%),
-                rgba(255, 255, 255, 0.45) 0%,
-                rgba(255, 255, 255, 0.12) 30%,
+                rgba(255, 255, 255, 0.52) 0%,
+                rgba(255, 255, 255, 0.16) 30%,
                 transparent 65%
             );
             mix-blend-mode: overlay;
@@ -401,11 +508,11 @@
             background: linear-gradient(
                 to right,
                 transparent 0%,
-                rgba(255, 255, 255, 0.38) 50%,
+                rgba(255, 255, 255, 0.45) 50%,
                 transparent 100%
             );
             transform: rotate(25deg);
-            animation: cardSweep 3.2s ease-in-out infinite;
+            animation: cardSweep 2.6s ease-in-out infinite;
             pointer-events: none;
             z-index: 6;
         }
@@ -436,12 +543,11 @@
             font-size: 0.65rem;
             font-weight: 900;
             letter-spacing: 0.22em;
-            opacity: 0.75;
+            opacity: 0.78;
             z-index: 4;
             text-transform: uppercase;
         }
 
-        /* 改行・文字サイズ完全最適化 */
         .card-text {
             font-size: clamp(1.15rem, 5.2vw, 1.5rem);
             line-height: 1.5;
@@ -475,12 +581,12 @@
 
         /* --- レアリティ別カラー --- */
         .rarity-N {
-            background: linear-gradient(145deg, #f1f5f9 0%, #cbd5e1 50%, #94a3b8 100%);
+            background: linear-gradient(145deg, #f8fafc 0%, #cbd5e1 50%, #94a3b8 100%);
             color: #1e293b;
         }
         .rarity-N .glass-frame {
             border-color: rgba(15, 23, 42, 0.15);
-            background: rgba(255, 255, 255, 0.55);
+            background: rgba(255, 255, 255, 0.58);
         }
         .rarity-N .card-text {
             font-weight: 800;
@@ -494,62 +600,62 @@
         .rarity-SR {
             background: linear-gradient(125deg, #ff0080, #ff8c00, #ffd700, #00e5ff, #8a2be2, #ff0080);
             background-size: 300% 300%;
-            animation: holoMove 2.8s ease infinite;
+            animation: holoMove 2.4s ease infinite;
         }
         .rarity-SR .glass-frame {
             background: rgba(15, 23, 42, 0.32);
-            border: 1.5px solid rgba(255, 255, 255, 0.65);
+            border: 1.5px solid rgba(255, 255, 255, 0.72);
         }
         .rarity-SR .card-text {
             font-weight: 900;
             color: #ffffff;
-            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
         }
         .rarity-SR .rarity-badge {
             color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.55);
         }
 
         .rarity-UR {
             background: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
             background-size: 250% 250%;
-            animation: holoMove 2s ease infinite;
+            animation: holoMove 1.8s ease infinite;
         }
         .rarity-UR .glass-frame {
-            background: rgba(10, 10, 15, 0.55);
-            border: 2px solid rgba(255, 215, 0, 0.85);
-            box-shadow: inset 0 0 25px rgba(255, 215, 0, 0.35);
+            background: rgba(10, 10, 15, 0.52);
+            border: 2px solid rgba(255, 215, 0, 0.9);
+            box-shadow: inset 0 0 28px rgba(255, 215, 0, 0.45);
         }
         .rarity-UR .card-text {
             font-weight: 900;
             color: #fde047;
-            text-shadow: 0 2px 16px rgba(250, 204, 21, 0.85);
+            text-shadow: 0 2px 18px rgba(250, 204, 21, 0.95);
         }
         .rarity-UR .rarity-badge {
             color: #fde047;
-            border: 1px solid rgba(250, 204, 21, 0.7);
-            box-shadow: 0 0 12px rgba(250, 204, 21, 0.4);
+            border: 1px solid rgba(250, 204, 21, 0.8);
+            box-shadow: 0 0 14px rgba(250, 204, 21, 0.55);
         }
 
         .rarity-PSYCHO {
             background: linear-gradient(135deg, #2b0000, #dc2626, #450a0a, #ef4444, #090000);
             background-size: 250% 250%;
-            animation: holoMove 2.5s ease infinite;
+            animation: holoMove 2s ease infinite;
         }
         .rarity-PSYCHO .glass-frame {
             background: rgba(5, 0, 0, 0.78);
             border: 2px solid #ef4444;
-            box-shadow: inset 0 0 28px rgba(239, 68, 68, 0.65);
+            box-shadow: inset 0 0 30px rgba(239, 68, 68, 0.7);
         }
         .rarity-PSYCHO .card-text {
             font-weight: 900;
             color: #ff4d4d;
-            text-shadow: 0 0 12px rgba(239, 68, 68, 0.9);
+            text-shadow: 0 0 14px rgba(239, 68, 68, 0.95);
         }
         .rarity-PSYCHO .rarity-badge {
             color: #ff4d4d;
             border: 1px solid #ef4444;
-            box-shadow: 0 0 12px rgba(239, 68, 68, 0.6);
+            box-shadow: 0 0 14px rgba(239, 68, 68, 0.7);
         }
 
         @keyframes holoMove {
@@ -570,19 +676,28 @@
             left: -100%;
             width: 50%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
             transform: skewX(-20deg);
-            animation: btnSweep 2.8s infinite;
+            animation: btnSweep 2.4s infinite;
         }
         @keyframes btnSweep {
             0% { left: -100%; }
             40%, 100% { left: 160%; }
         }
+
+        /* 10連結果グリッド用アニメーション */
+        .ten-card-pop {
+            animation: tenCardAppear 0.38s cubic-bezier(0.175, 0.885, 0.32, 1.275) backwards;
+        }
+        @keyframes tenCardAppear {
+            0% { transform: scale(0.4) rotateY(90deg); opacity: 0; }
+            100% { transform: scale(1) rotateY(0deg); opacity: 1; }
+        }
     </style>
 </head>
 <body id="main-body" class="flex flex-col items-center justify-center relative">
 
-    <!-- 神々しい背景レイヤー（GitHubアップロード済みファイル） -->
+    <!-- 神々しい背景レイヤー -->
     <div id="bg-scene" class="bg-scene-wrapper">
         <img id="bg-scene-img"
              src="D8A01BF8-3749-401D-B9E8-57EA44EDFF6A.png"
@@ -595,28 +710,34 @@
     <div id="sunburst" class="sunburst"></div>
     <canvas id="particle-canvas"></canvas>
 
-    <!-- 上部ステータスバー（図鑑＆サウンド切替） -->
+    <!-- 上部ステータスバー（図鑑＆ガチャ回数＆サウンド切替） -->
     <div id="top-bar" class="fixed top-0 left-0 right-0 z-30 flex items-center justify-between px-4 pt-4 pb-2 pointer-events-none">
-        <button id="dex-btn" class="pointer-events-auto flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-900/45 backdrop-blur-md border border-white/35 text-xs font-bold text-white shadow-lg active:scale-95 transition">
-            <span>📖 図鑑</span>
-            <span id="dex-count" class="text-amber-300">0/10</span>
-        </button>
-        <button id="sound-btn" class="pointer-events-auto flex items-center justify-center w-9 h-9 rounded-full bg-slate-900/45 backdrop-blur-md border border-white/35 text-sm shadow-lg active:scale-95 transition" aria-label="サウンド切替">
+        <div class="pointer-events-auto flex items-center gap-2">
+            <button id="dex-btn" class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-900/50 backdrop-blur-md border border-white/40 text-xs font-bold text-white shadow-lg active:scale-95 transition">
+                <span>📖 図鑑</span>
+                <span id="dex-count" class="text-amber-300">0/10</span>
+            </button>
+            <div id="draw-counter-pill" class="px-3 py-2 rounded-full bg-slate-900/45 backdrop-blur-md border border-white/30 text-[11px] font-bold text-white/90 shadow-lg">
+                累計 <span id="top-total-draws" class="text-amber-300">0</span>回
+            </div>
+        </div>
+        <button id="sound-btn" class="pointer-events-auto flex items-center justify-center w-9 h-9 rounded-full bg-slate-900/50 backdrop-blur-md border border-white/40 text-sm shadow-lg active:scale-95 transition" aria-label="サウンド切替">
             🔊
         </button>
     </div>
 
     <!-- ガチャ初期画面 -->
     <div id="start-screen" class="flex flex-col items-center justify-center w-full h-full absolute inset-0 z-20 px-4">
-        <div class="text-xs font-black tracking-[0.28em] text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)] mb-4 uppercase">
+        <div class="text-xs font-black tracking-[0.28em] text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)] mb-3 uppercase">
             Litera Quote Pack
         </div>
         
-        <!-- 縦長パック単体画像（GitHubアップロード済みファイル名に完全一致） -->
-        <div id="pack-container" class="relative mb-8 flex items-center justify-center">
-            <div id="pack-frame" class="pack-frame pack-idle">
+        <!-- 切り抜き透過PNGパック（輪郭沿い影復活＋神聖魔法陣オーラ） -->
+        <div id="pack-container" class="relative mb-6 flex items-center justify-center">
+            <div class="divine-halo"></div>
+            <div id="pack-frame" class="pack-cutout-wrapper pack-idle" title="タップでも開封！">
                 <img id="pack-image"
-                     src="HEIF画像.jpeg"
+                     src="被写体.png"
                      alt="Litera Pack"
                      class="pack-card-img">
             </div>
@@ -635,9 +756,18 @@
             </div>
         </div>
 
-        <button id="draw-btn" class="btn-shine px-12 py-4 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 rounded-full text-xl sm:text-2xl font-black tracking-wider shadow-[0_10px_28px_rgba(79,70,229,0.5),0_0_28px_rgba(236,72,153,0.75)] active:scale-95 transition-transform border-2 border-white/70">
-            1回引く
-        </button>
+        <!-- 1回引く＆10連引くボタン -->
+        <div id="btn-group" class="flex items-center justify-center gap-3 w-full max-w-sm">
+            <button id="draw-btn" class="btn-shine flex-1 py-3.5 px-4 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 rounded-full text-lg sm:text-xl font-black tracking-wider shadow-[0_10px_28px_rgba(0,0,0,0.45),0_0_24px_rgba(236,72,153,0.7)] active:scale-95 transition-transform border-2 border-white/75">
+                1回引く
+            </button>
+            <button id="draw-10-btn" class="btn-shine flex-1 py-3.5 px-4 bg-gradient-to-r from-amber-500 via-orange-500 to-rose-600 rounded-full text-lg sm:text-xl font-black tracking-wider shadow-[0_10px_28px_rgba(0,0,0,0.45),0_0_28px_rgba(245,158,11,0.85)] active:scale-95 transition-transform border-2 border-amber-200">
+                10連引く
+            </button>
+        </div>
+        <div id="tap-hint" class="mt-2.5 text-[11px] font-bold text-white/90 drop-shadow-[0_1px_4px_rgba(0,0,0,0.75)]">
+            パック直接タップでも1回開封！
+        </div>
     </div>
 
     <!-- 確定演出カットイン（帯ごと左→右へ抜けて消える） -->
@@ -655,12 +785,13 @@
         <div id="horror-hint" class="horror-hint">画面をタップして戻る</div>
     </div>
 
-    <!-- カード結果画面（黒い暗幕を撤去し、神々しい背景の上でカードを表示） -->
+    <!-- 1枚カード結果画面（背景は明るいまま・カード影＆後光復活） -->
     <div id="result-screen" class="card-container w-full h-full absolute inset-0 flex-col items-center justify-center px-4">
-        <div id="new-badge" class="hidden mb-2 px-3 py-0.5 rounded-full bg-amber-400 text-slate-950 text-xs font-black tracking-widest animate-bounce shadow-md">
+        <div id="new-badge" class="hidden mb-2 px-3.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-xs font-black tracking-widest animate-bounce shadow-lg">
             NEW!
         </div>
-        <div id="card-tilt-wrapper" class="card-wrapper mb-6">
+        <div id="card-tilt-wrapper" class="card-wrapper mb-5">
+            <div id="card-aura-rays" class="card-aura-rays"></div>
             <div id="card" class="card-body">
                 <div id="card-bg" class="card-inner">
                     <div class="card-glare" id="card-glare"></div>
@@ -673,22 +804,57 @@
             </div>
         </div>
         <div class="text-center space-y-2.5">
-            <div class="text-[11px] font-bold text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.75)]">カードを指でなぞると立体的に傾きます</div>
-            <button id="next-draw-btn" class="px-8 py-2.5 rounded-full bg-slate-900/45 hover:bg-slate-900/65 backdrop-blur-md border border-white/50 text-sm font-bold text-white tracking-wider shadow-lg active:scale-95 transition">
-                もう一度引く
+            <div class="text-[11px] font-bold text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]">カードを指でなぞると立体的に傾きます</div>
+            <div class="flex items-center justify-center gap-2.5">
+                <button id="back-top-btn" class="px-5 py-2.5 rounded-full bg-slate-900/50 hover:bg-slate-900/70 backdrop-blur-md border border-white/50 text-xs sm:text-sm font-bold text-white shadow-lg active:scale-95 transition">
+                    戻る
+                </button>
+                <button id="next-draw-btn" class="btn-shine px-7 py-2.5 rounded-full bg-gradient-to-r from-indigo-600 to-pink-600 border border-white/70 text-xs sm:text-sm font-black text-white tracking-wider shadow-lg active:scale-95 transition">
+                    もう1回引く
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 10連結果画面 -->
+    <div id="ten-result-screen" class="fixed inset-0 z-35 hidden flex-col items-center justify-between pt-14 pb-6 px-3">
+        <div class="text-center">
+            <div class="inline-block px-4 py-1 rounded-full bg-slate-900/55 backdrop-blur-md border border-amber-300/60 text-xs font-black tracking-widest text-amber-300 shadow-lg">
+                10連ガチャ結果（タップで拡大）
+            </div>
+        </div>
+        <div id="ten-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2 w-full max-w-2xl my-auto max-h-[68dvh] overflow-y-auto px-1 py-1">
+            <!-- JSで10枚生成 -->
+        </div>
+        <div class="flex items-center justify-center gap-3 w-full max-w-sm pt-2">
+            <button id="ten-back-btn" class="px-5 py-3 rounded-full bg-slate-900/55 backdrop-blur-md border border-white/50 text-sm font-bold text-white shadow-lg active:scale-95 transition">
+                戻る
+            </button>
+            <button id="ten-again-btn" class="btn-shine flex-1 py-3 px-5 rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-rose-600 border-2 border-amber-200 text-sm font-black text-white tracking-wider shadow-lg active:scale-95 transition">
+                もう10連引く！
             </button>
         </div>
     </div>
 
     <!-- 図鑑モーダル -->
-    <div id="dex-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
-        <div class="w-full max-w-md max-h-[82dvh] bg-slate-900/95 border border-white/20 rounded-2xl flex flex-col overflow-hidden shadow-2xl">
+    <div id="dex-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+        <div class="w-full max-w-md max-h-[82dvh] bg-slate-900/95 border border-white/25 rounded-2xl flex flex-col overflow-hidden shadow-2xl">
             <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
                 <div>
-                    <h2 class="text-lg font-black text-white">名言コレクション図鑑</h2>
-                    <p id="dex-stats" class="text-xs text-slate-400 mt-0.5">累計ガチャ回数: 0回</p>
+                    <div class="flex items-center gap-2">
+                        <h2 class="text-lg font-black text-white">名言コレクション図鑑</h2>
+                        <span id="dex-complete-badge" class="hidden px-2 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px] font-black">COMPLETE!</span>
+                    </div>
+                    <p id="dex-stats" class="text-xs text-slate-300 mt-0.5">累計ガチャ回数: 0回</p>
                 </div>
                 <button id="close-dex-btn" class="w-8 h-8 rounded-full bg-white/10 text-white font-bold flex items-center justify-center active:scale-90">✕</button>
+            </div>
+            <!-- コンプ率プログレスバー -->
+            <div class="px-5 pt-2.5 pb-1 bg-slate-950/40">
+                <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+                    <div id="dex-progress-bar" class="h-full bg-gradient-to-r from-amber-400 via-pink-500 to-indigo-500 transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <p class="text-[10px] text-slate-400 mt-1 text-right">解放済みカードをタップすると3D表示できます</p>
             </div>
             <div id="dex-list" class="p-4 overflow-y-auto space-y-2.5 flex-1">
                 <!-- JSで自動生成 -->
@@ -702,18 +868,17 @@
 
     <script>
         // =========================================================================
-        // 🖼️ パック画像・背景画像のファイル名設定（GitHub実ファイルに完全対応）
+        // 🖼️ パック画像ファイル名設定（GitHubの切り抜き透過PNG「被写体.png」対応）
         // =========================================================================
         const PACK_IMAGE_CANDIDATES = [
+            '被写体.png',
+            encodeURI('被写体.png'),
             'HEIF画像.jpeg',
-            encodeURI('HEIF画像.jpeg'),
-            'pack.png',
-            'pack.jpeg'
+            encodeURI('HEIF画像.jpeg')
         ];
 
         // =========================================================================
         // 🛠️ ガチャのネタ追加・編集エリア 🛠️
-        // 新しいネタを増やしたい時は、下のリストに1行コピー＆ペーストするだけ！
         // =========================================================================
         const gachaPool = [
             /* --- UR (ウルトラレア：各8% / 計24%) --- */
@@ -790,15 +955,11 @@
                 type: 'normal',
                 text: '場合分けします',
                 weight: 12
-            },
-
-            /* ▼▼▼ 新しいネタを追加する時は、下の行の // を消してコピー ▼▼▼ */
-            // { id: 'n_new1', rarity: 'N', type: 'normal', text: '新しい名言を\nここに入力', weight: 10 },
-            /* ▲▲▲ ---------------------------------------------------- ▲▲▲ */
+            }
         ];
 
         // =========================================================================
-        // 以下、システム・演出・効果音エンジン（変更不要）
+        // DOM要素・状態管理
         // =========================================================================
         const mainBody = document.getElementById('main-body');
         const bgScene = document.getElementById('bg-scene');
@@ -808,20 +969,31 @@
         const packFrame = document.getElementById('pack-frame');
         const packImage = document.getElementById('pack-image');
         const fallbackPack = document.getElementById('fallback-pack');
+        const btnGroup = document.getElementById('btn-group');
+        const tapHint = document.getElementById('tap-hint');
         const drawBtn = document.getElementById('draw-btn');
+        const draw10Btn = document.getElementById('draw-10-btn');
         const cutIn = document.getElementById('cut-in');
         const flash = document.getElementById('flash');
         const horrorScreen = document.getElementById('horror-screen');
         const horrorHint = document.getElementById('horror-hint');
         const resultScreen = document.getElementById('result-screen');
+        const backTopBtn = document.getElementById('back-top-btn');
         const nextDrawBtn = document.getElementById('next-draw-btn');
+        const tenResultScreen = document.getElementById('ten-result-screen');
+        const tenGrid = document.getElementById('ten-grid');
+        const tenBackBtn = document.getElementById('ten-back-btn');
+        const tenAgainBtn = document.getElementById('ten-again-btn');
         const cardTiltWrapper = document.getElementById('card-tilt-wrapper');
+        const cardAuraRays = document.getElementById('card-aura-rays');
+        const cardBody = document.getElementById('card');
         const cardBg = document.getElementById('card-bg');
         const cardGlare = document.getElementById('card-glare');
         const cardText = document.getElementById('card-text');
         const cardRarity = document.getElementById('card-rarity');
         const newBadge = document.getElementById('new-badge');
         const topBar = document.getElementById('top-bar');
+        const topTotalDraws = document.getElementById('top-total-draws');
         const canvas = document.getElementById('particle-canvas');
         const ctx = canvas.getContext('2d');
 
@@ -844,6 +1016,8 @@
         const dexModal = document.getElementById('dex-modal');
         const dexList = document.getElementById('dex-list');
         const dexStats = document.getElementById('dex-stats');
+        const dexProgressBar = document.getElementById('dex-progress-bar');
+        const dexCompleteBadge = document.getElementById('dex-complete-badge');
         const closeDexBtn = document.getElementById('close-dex-btn');
         const closeDexBtnBottom = document.getElementById('close-dex-btn-bottom');
         const resetDexBtn = document.getElementById('reset-dex-btn');
@@ -851,6 +1025,7 @@
 
         let isAnimating = false;
         let canDismissResult = false;
+        let returnToTenAfterSingle = false;
         let particles = [];
         let soundEnabled = true;
         let audioCtx = null;
@@ -878,8 +1053,17 @@
         function updateDexCounter() {
             const validUnlocked = saveData.unlocked.filter(id => gachaPool.some(c => c.id === id));
             dexCount.textContent = `${validUnlocked.length}/${gachaPool.length}`;
+            topTotalDraws.textContent = saveData.totalDraws;
         }
         updateDexCounter();
+
+        // --- 衝撃波リング生成 ---
+        function spawnShockwave() {
+            const ring = document.createElement('div');
+            ring.className = 'shockwave-ring';
+            document.body.appendChild(ring);
+            setTimeout(() => ring.remove(), 800);
+        }
 
         // --- Web Audio API 効果音シンセサイザー ---
         function initAudio() {
@@ -907,32 +1091,32 @@
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
             osc.type = 'sawtooth';
-            osc.frequency.setValueAtTime(110, now);
-            osc.frequency.exponentialRampToValueAtTime(880, now + 1.5);
-            gain.gain.setValueAtTime(0.08, now);
-            gain.gain.exponentialRampToValueAtTime(0.22, now + 1.4);
-            gain.gain.linearRampToValueAtTime(0.001, now + 1.55);
+            osc.frequency.setValueAtTime(120, now);
+            osc.frequency.exponentialRampToValueAtTime(960, now + 1.1);
+            gain.gain.setValueAtTime(0.09, now);
+            gain.gain.exponentialRampToValueAtTime(0.24, now + 1.0);
+            gain.gain.linearRampToValueAtTime(0.001, now + 1.15);
             osc.connect(gain);
             gain.connect(audioCtx.destination);
             osc.start(now);
-            osc.stop(now + 1.55);
+            osc.stop(now + 1.15);
         }
 
         function playCutInSE() {
             if (!soundEnabled || !audioCtx) return;
             const now = audioCtx.currentTime;
-            [0, 0.14, 0.28, 0.42].forEach((offset) => {
+            [0, 0.11, 0.22, 0.33].forEach((offset) => {
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
                 osc.type = 'square';
-                osc.frequency.setValueAtTime(160, now + offset);
-                osc.frequency.exponentialRampToValueAtTime(45, now + offset + 0.12);
-                gain.gain.setValueAtTime(0.25, now + offset);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.13);
+                osc.frequency.setValueAtTime(175, now + offset);
+                osc.frequency.exponentialRampToValueAtTime(48, now + offset + 0.1);
+                gain.gain.setValueAtTime(0.26, now + offset);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.11);
                 osc.connect(gain);
                 gain.connect(audioCtx.destination);
                 osc.start(now + offset);
-                osc.stop(now + offset + 0.13);
+                osc.stop(now + offset + 0.11);
             });
         }
 
@@ -942,9 +1126,9 @@
             const sub = audioCtx.createOscillator();
             const subGain = audioCtx.createGain();
             sub.type = 'sine';
-            sub.frequency.setValueAtTime(150, now);
-            sub.frequency.exponentialRampToValueAtTime(32, now + 0.45);
-            subGain.gain.setValueAtTime(0.35, now);
+            sub.frequency.setValueAtTime(160, now);
+            sub.frequency.exponentialRampToValueAtTime(30, now + 0.45);
+            subGain.gain.setValueAtTime(0.36, now);
             subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
             sub.connect(subGain);
             subGain.connect(audioCtx.destination);
@@ -952,22 +1136,22 @@
             sub.stop(now + 0.45);
 
             const notes = rarity === 'UR'
-                ? [523.25, 659.25, 783.99, 1046.50, 1318.51]
+                ? [523.25, 659.25, 783.99, 1046.50, 1318.51, 1567.98]
                 : rarity === 'SR'
-                ? [440, 554.37, 659.25, 880]
+                ? [440, 554.37, 659.25, 880, 1108.73]
                 : [392.00, 493.88, 587.33];
 
             notes.forEach((freq, idx) => {
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
                 osc.type = 'triangle';
-                osc.frequency.setValueAtTime(freq, now + idx * 0.045);
-                gain.gain.setValueAtTime(0.14, now + idx * 0.045);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.045 + 0.65);
+                osc.frequency.setValueAtTime(freq, now + idx * 0.04);
+                gain.gain.setValueAtTime(0.15, now + idx * 0.04);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.04 + 0.65);
                 osc.connect(gain);
                 gain.connect(audioCtx.destination);
-                osc.start(now + idx * 0.045);
-                osc.stop(now + idx * 0.045 + 0.65);
+                osc.start(now + idx * 0.04);
+                osc.stop(now + idx * 0.04 + 0.65);
             });
         }
 
@@ -980,12 +1164,12 @@
                 osc.type = 'sawtooth';
                 osc.frequency.setValueAtTime(freq, now);
                 gain.gain.setValueAtTime(0.001, now);
-                gain.gain.linearRampToValueAtTime(0.16, now + 0.9);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 3.4);
+                gain.gain.linearRampToValueAtTime(0.16, now + 0.8);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 3.2);
                 osc.connect(gain);
                 gain.connect(audioCtx.destination);
                 osc.start(now);
-                osc.stop(now + 3.4);
+                osc.stop(now + 3.2);
             });
         }
 
@@ -1008,30 +1192,58 @@
             return gachaPool[0];
         }
 
-        // --- パーティクル爆発 ---
+        // --- ド派手パーティクル爆発（星・ダイヤ・光粒ミックス） ---
         function explodeParticles(rarity) {
             particles = [];
             const colors = rarity === 'UR'
-                ? ['#FFD700', '#FFF8DC', '#FFA500', '#FFFFFF']
+                ? ['#FFD700', '#FFF8DC', '#FFA500', '#FFFFFF', '#FDE047']
                 : rarity === 'SR'
-                ? ['#FF0080', '#00E5FF', '#FFD700', '#FFFFFF']
-                : ['#FFFFFF', '#93C5FD', '#E2E8F0'];
+                ? ['#FF0080', '#00E5FF', '#FFD700', '#FFFFFF', '#C084FC']
+                : ['#FFFFFF', '#93C5FD', '#E2E8F0', '#FDE047'];
 
-            for (let i = 0; i < 160; i++) {
+            const count = rarity === 'UR' ? 220 : rarity === 'SR' ? 180 : 140;
+            const shapes = ['circle', 'star', 'diamond'];
+
+            for (let i = 0; i < count; i++) {
                 const angle = Math.random() * Math.PI * 2;
-                const speed = Math.random() * 24 + 6;
+                const speed = Math.random() * 26 + 6;
                 particles.push({
                     x: canvas.width / 2,
                     y: canvas.height / 2,
                     vx: Math.cos(angle) * speed,
                     vy: Math.sin(angle) * speed,
-                    size: Math.random() * 5.5 + 2,
+                    size: Math.random() * 6.5 + 2.5,
                     color: colors[Math.floor(Math.random() * colors.length)],
+                    shape: shapes[Math.floor(Math.random() * shapes.length)],
+                    rot: Math.random() * Math.PI * 2,
+                    vRot: (Math.random() - 0.5) * 0.25,
                     life: 1.0,
-                    decay: Math.random() * 0.02 + 0.022
+                    decay: Math.random() * 0.018 + 0.02
                 });
             }
             animateParticles();
+        }
+
+        function drawStar(cx, cy, spikes, outerRadius, innerRadius) {
+            let rot = Math.PI / 2 * 3;
+            let x = cx;
+            let y = cy;
+            let step = Math.PI / spikes;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy - outerRadius);
+            for (let i = 0; i < spikes; i++) {
+                x = cx + Math.cos(rot) * outerRadius;
+                y = cy + Math.sin(rot) * outerRadius;
+                ctx.lineTo(x, y);
+                rot += step;
+                x = cx + Math.cos(rot) * innerRadius;
+                y = cy + Math.sin(rot) * innerRadius;
+                ctx.lineTo(x, y);
+                rot += step;
+            }
+            ctx.lineTo(cx, cy - outerRadius);
+            ctx.closePath();
+            ctx.fill();
         }
 
         function animateParticles() {
@@ -1040,16 +1252,33 @@
             particles.forEach(p => {
                 p.x += p.vx;
                 p.y += p.vy;
-                p.vx *= 0.96;
-                p.vy *= 0.96;
+                p.vx *= 0.955;
+                p.vy *= 0.955;
+                p.rot += p.vRot;
                 p.life -= p.decay;
                 if (p.life > 0) {
                     active = true;
+                    ctx.save();
                     ctx.globalAlpha = Math.max(0, p.life);
                     ctx.fillStyle = p.color;
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                    ctx.fill();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rot);
+                    if (p.shape === 'star') {
+                        drawStar(0, 0, 4, p.size * 1.4, p.size * 0.45);
+                    } else if (p.shape === 'diamond') {
+                        ctx.beginPath();
+                        ctx.moveTo(0, -p.size * 1.3);
+                        ctx.lineTo(p.size * 0.85, 0);
+                        ctx.lineTo(0, p.size * 1.3);
+                        ctx.lineTo(-p.size * 0.85, 0);
+                        ctx.closePath();
+                        ctx.fill();
+                    } else {
+                        ctx.beginPath();
+                        ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.restore();
                 }
             });
             if (active) requestAnimationFrame(animateParticles);
@@ -1066,18 +1295,20 @@
             cutIn.style.display = 'none';
         }
 
-        // --- ガチャ実行フロー（1.5倍速・ドパガキ仕様） ---
-        drawBtn.addEventListener('click', () => {
+        // --- 単発ガチャ実行フロー（1.15秒の超爽快テンポ） ---
+        function startSingleDraw() {
             if (isAnimating) return;
             isAnimating = true;
             canDismissResult = false;
+            returnToTenAfterSingle = false;
             hideCutIn();
 
             initAudio();
             playChargeSE();
+            spawnShockwave();
 
             if (navigator.vibrate) {
-                try { navigator.vibrate([40, 30, 60, 30, 120]); } catch (e) {}
+                try { navigator.vibrate([35, 25, 50, 25, 110]); } catch (e) {}
             }
 
             const resultCard = drawGacha();
@@ -1088,14 +1319,16 @@
             saveData.totalDraws += 1;
             persistSaveData();
 
-            drawBtn.style.visibility = 'hidden';
+            btnGroup.style.visibility = 'hidden';
+            tapHint.style.visibility = 'hidden';
             topBar.style.opacity = '0';
 
-            // 背景ブースト・集中線・画面揺れ・光の昇格スタート
             bgScene.classList.add('bg-boost');
             sunburst.classList.add('show-sunburst');
             mainBody.classList.add('screen-shake');
             packContainer.classList.add('pack-escalation');
+
+            setTimeout(spawnShockwave, 450);
 
             // 特殊演出1：確定演出カットイン（帯ごと左→右へ駆け抜けて消滅）からのN落ち
             if (resultCard.type === 'fakeout') {
@@ -1106,8 +1339,8 @@
                     playCutInSE();
                     cutInTimer = setTimeout(() => {
                         hideCutIn();
-                    }, 800);
-                }, 620);
+                    }, 660);
+                }, 360);
             }
 
             // 特殊演出2：「消して」特別ホラー演出
@@ -1122,18 +1355,19 @@
                     horrorScreen.style.display = 'flex';
                     horrorScreen.classList.add('play-horror');
                     playHorrorSE();
-                }, 1520);
+                }, 1080);
 
                 setTimeout(() => {
                     horrorHint.style.opacity = '1';
                     horrorScreen.addEventListener('click', resetGacha, { once: true });
-                }, 3400);
+                }, 2800);
                 return;
             }
 
-            // 通常＆UR/SR爆発フロー（1.6秒で到達）
+            // 通常＆UR/SR爆発フロー（1.15秒で到達）
             setTimeout(() => {
                 hideCutIn();
+                spawnShockwave();
                 flash.classList.add('play-flash');
                 explodeParticles(resultCard.rarity);
                 playExplosionSE(resultCard.rarity);
@@ -1143,20 +1377,161 @@
                 setTimeout(() => {
                     bgScene.classList.remove('bg-boost');
                     sunburst.classList.remove('show-sunburst');
-                    showCard(resultCard, isNew);
-                }, 200);
-            }, 1600);
-        });
+                    showCard(resultCard, isNew, false);
+                }, 140);
+            }, 1150);
+        }
 
-        // --- カード描画 ---
-        function showCard(card, isNew) {
+        // --- 10連ガチャ実行フロー ---
+        function startTenDraw() {
+            if (isAnimating) return;
+            isAnimating = true;
+            canDismissResult = false;
             hideCutIn();
+
+            tenResultScreen.classList.add('hidden');
+            tenResultScreen.classList.remove('flex');
+            startScreen.style.display = 'flex';
+            packContainer.classList.remove('pack-escalation');
+            packContainer.style.visibility = 'visible';
+
+            initAudio();
+            playChargeSE();
+            spawnShockwave();
+
+            if (navigator.vibrate) {
+                try { navigator.vibrate([40, 20, 60, 20, 80, 20, 140]); } catch (e) {}
+            }
+
+            const results = [];
+            let highestRarity = 'N';
+            let hasFakeout = false;
+
+            for (let i = 0; i < 10; i++) {
+                const c = drawGacha();
+                const isNew = !saveData.unlocked.includes(c.id);
+                if (isNew) saveData.unlocked.push(c.id);
+                results.push({ card: c, isNew });
+                if (c.rarity === 'UR') highestRarity = 'UR';
+                else if (c.rarity === 'SR' && highestRarity !== 'UR') highestRarity = 'SR';
+                if (c.type === 'fakeout') hasFakeout = true;
+            }
+            saveData.totalDraws += 10;
+            persistSaveData();
+
+            btnGroup.style.visibility = 'hidden';
+            tapHint.style.visibility = 'hidden';
+            topBar.style.opacity = '0';
+
+            bgScene.classList.add('bg-boost');
+            sunburst.classList.add('show-sunburst');
+            mainBody.classList.add('screen-shake');
+            packContainer.classList.add('pack-escalation');
+
+            setTimeout(spawnShockwave, 450);
+
+            if (hasFakeout) {
+                setTimeout(() => {
+                    cutIn.style.display = 'block';
+                    void cutIn.offsetWidth;
+                    cutIn.classList.add('show-cut-in');
+                    playCutInSE();
+                    cutInTimer = setTimeout(() => {
+                        hideCutIn();
+                    }, 660);
+                }, 360);
+            }
+
+            setTimeout(() => {
+                hideCutIn();
+                spawnShockwave();
+                flash.classList.add('play-flash');
+                explodeParticles(highestRarity);
+                playExplosionSE(highestRarity);
+                mainBody.classList.remove('screen-shake');
+                packContainer.style.visibility = 'hidden';
+
+                setTimeout(() => {
+                    bgScene.classList.remove('bg-boost');
+                    sunburst.classList.remove('show-sunburst');
+                    showTenResults(results);
+                }, 140);
+            }, 1150);
+        }
+
+        function showTenResults(results) {
             startScreen.style.display = 'none';
+            topBar.style.opacity = '1';
+            tenGrid.innerHTML = '';
+
+            results.forEach((item, idx) => {
+                const { card, isNew } = item;
+                const mini = document.createElement('div');
+                const borderStyle = card.type === 'psycho'
+                    ? 'from-red-950 via-red-600 to-black border-red-400 text-red-300 shadow-[0_0_18px_rgba(239,68,68,0.85)]'
+                    : card.rarity === 'UR'
+                    ? 'from-amber-400 via-yellow-200 to-amber-600 border-yellow-200 text-yellow-200 shadow-[0_0_18px_rgba(250,204,21,0.85)]'
+                    : card.rarity === 'SR'
+                    ? 'from-pink-500 via-purple-500 to-cyan-400 border-white/80 text-white shadow-[0_0_15px_rgba(236,72,153,0.75)]'
+                    : 'from-slate-200 via-slate-300 to-slate-400 border-white/60 text-slate-900 shadow-md';
+
+                const innerBg = card.rarity === 'N' ? 'bg-white/75' : 'bg-slate-950/65';
+
+                mini.style.animationDelay = `${idx * 0.045}s`;
+                mini.className = `ten-card-pop relative rounded-xl p-1 bg-gradient-to-br ${borderStyle} border cursor-pointer active:scale-95 transition`;
+                mini.innerHTML = `
+                    ${isNew ? '<span class="absolute -top-1.5 -right-1.5 z-10 px-1.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[9px] font-black shadow">NEW</span>' : ''}
+                    <div class="${innerBg} rounded-lg px-2 py-2.5 h-24 sm:h-28 flex flex-col items-center justify-between text-center">
+                        <span class="text-[9px] font-black tracking-widest opacity-80">${card.rarity}</span>
+                        <div class="text-[11px] font-black leading-tight line-clamp-3 my-auto">${card.text.replace(/\n/g, ' ')}</div>
+                        <span class="text-[8px] opacity-60">詳細 ›</span>
+                    </div>
+                `;
+                mini.addEventListener('click', () => {
+                    showCard(card, isNew, true);
+                });
+                tenGrid.appendChild(mini);
+            });
+
+            tenResultScreen.classList.remove('hidden');
+            tenResultScreen.classList.add('flex');
+            isAnimating = false;
+        }
+
+        drawBtn.addEventListener('click', startSingleDraw);
+        packFrame.addEventListener('click', startSingleDraw);
+        draw10Btn.addEventListener('click', startTenDraw);
+        tenAgainBtn.addEventListener('click', startTenDraw);
+        tenBackBtn.addEventListener('click', resetGacha);
+
+        // --- カード描画（1枚拡大表示） ---
+        function showCard(card, isNew, fromTenOrDex = false) {
+            hideCutIn();
+            returnToTenAfterSingle = fromTenOrDex;
+            startScreen.style.display = 'none';
+            if (fromTenOrDex) {
+                tenResultScreen.classList.add('hidden');
+                tenResultScreen.classList.remove('flex');
+            }
             resultScreen.style.display = 'flex';
             cardTiltWrapper.style.transform = 'rotateX(0deg) rotateY(0deg)';
 
             if (isNew) newBadge.classList.remove('hidden');
             else newBadge.classList.add('hidden');
+
+            // 後光オーラ＆カード影のレアリティ別設定
+            cardAuraRays.className = 'card-aura-rays';
+            cardBody.className = 'card-body';
+            if (card.type === 'psycho') {
+                cardAuraRays.classList.add('aura-PSYCHO');
+                cardBody.classList.add('glow-PSYCHO');
+            } else if (card.rarity === 'UR') {
+                cardAuraRays.classList.add('aura-UR');
+                cardBody.classList.add('glow-UR');
+            } else if (card.rarity === 'SR') {
+                cardAuraRays.classList.add('aura-SR');
+                cardBody.classList.add('glow-SR');
+            }
 
             cardBg.className = 'card-inner';
             if (card.type === 'psycho') {
@@ -1178,9 +1553,11 @@
             cardText.textContent = card.text;
             cardRarity.textContent = card.rarity;
 
+            nextDrawBtn.textContent = fromTenOrDex ? '一覧へ戻る' : 'もう1回引く';
+
             setTimeout(() => {
                 canDismissResult = true;
-            }, 450);
+            }, 350);
         }
 
         // --- ポケポケ風 3Dカードチルト＆誤爆防止操作 ---
@@ -1195,8 +1572,8 @@
             const y = clientY - rect.top;
             const centerX = rect.width / 2;
             const centerY = rect.height / 2;
-            const rotateY = Math.max(-20, Math.min(20, ((x - centerX) / centerX) * 18));
-            const rotateX = Math.max(-20, Math.min(20, -((y - centerY) / centerY) * 18));
+            const rotateY = Math.max(-22, Math.min(22, ((x - centerX) / centerX) * 20));
+            const rotateX = Math.max(-22, Math.min(22, -((y - centerY) / centerY) * 20));
 
             cardTiltWrapper.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
             const percentX = Math.max(0, Math.min(100, (x / rect.width) * 100));
@@ -1239,22 +1616,53 @@
             cardTiltWrapper.style.transform = 'rotateX(0deg) rotateY(0deg)';
         });
 
+        function handleDismissSingle() {
+            if (!canDismissResult) return;
+            if (returnToTenAfterSingle) {
+                resultScreen.style.display = 'none';
+                tenResultScreen.classList.remove('hidden');
+                tenResultScreen.classList.add('flex');
+                return;
+            }
+            resetGacha();
+            startSingleDraw();
+        }
+
         nextDrawBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            if (canDismissResult) resetGacha();
+            handleDismissSingle();
+        });
+
+        backTopBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (!canDismissResult) return;
+            if (returnToTenAfterSingle) {
+                resultScreen.style.display = 'none';
+                tenResultScreen.classList.remove('hidden');
+                tenResultScreen.classList.add('flex');
+            } else {
+                resetGacha();
+            }
         });
 
         resultScreen.addEventListener('click', (e) => {
             if (!canDismissResult) return;
             if (cardTiltWrapper.contains(e.target)) return;
             if (Date.now() - lastDragTimestamp < 350) return;
-            resetGacha();
+            if (returnToTenAfterSingle) {
+                resultScreen.style.display = 'none';
+                tenResultScreen.classList.remove('hidden');
+                tenResultScreen.classList.add('flex');
+            } else {
+                resetGacha();
+            }
         });
 
-        // --- リセット処理（連続ガチャ用） ---
+        // --- リセット処理 ---
         function resetGacha() {
             isAnimating = false;
             canDismissResult = false;
+            returnToTenAfterSingle = false;
             hideCutIn();
             bgScene.classList.remove('bg-boost');
             packContainer.classList.remove('pack-escalation');
@@ -1265,15 +1673,24 @@
             horrorScreen.style.display = 'none';
             horrorScreen.classList.remove('play-horror');
             resultScreen.style.display = 'none';
+            tenResultScreen.classList.add('hidden');
+            tenResultScreen.classList.remove('flex');
             startScreen.style.display = 'flex';
-            drawBtn.style.visibility = 'visible';
+            btnGroup.style.visibility = 'visible';
+            tapHint.style.visibility = 'visible';
             topBar.style.opacity = '1';
             ctx.clearRect(0, 0, canvas.width, canvas.height);
         }
 
         // --- 図鑑モーダル制御 ---
         function openDex() {
-            dexStats.textContent = `累計ガチャ回数: ${saveData.totalDraws}回 / 達成率: ${Math.round((saveData.unlocked.filter(id => gachaPool.some(c => c.id === id)).length / gachaPool.length) * 100)}%`;
+            const validCount = saveData.unlocked.filter(id => gachaPool.some(c => c.id === id)).length;
+            const pct = Math.round((validCount / gachaPool.length) * 100);
+            dexStats.textContent = `累計ガチャ回数: ${saveData.totalDraws}回 / 達成率: ${pct}%`;
+            dexProgressBar.style.width = `${pct}%`;
+            if (validCount === gachaPool.length) dexCompleteBadge.classList.remove('hidden');
+            else dexCompleteBadge.classList.add('hidden');
+
             dexList.innerHTML = '';
 
             gachaPool.forEach((item) => {
@@ -1285,13 +1702,25 @@
                     : 'bg-slate-500/20 text-slate-300 border-slate-400/40';
 
                 const row = document.createElement('div');
-                row.className = `p-3 rounded-xl border ${unlocked ? 'bg-white/5 border-white/15' : 'bg-black/40 border-white/5'} flex items-center gap-3`;
+                row.className = `p-3 rounded-xl border ${unlocked ? 'bg-white/10 border-white/20 cursor-pointer active:scale-[0.99]' : 'bg-black/40 border-white/5'} flex items-center justify-between gap-3 transition`;
                 row.innerHTML = `
-                    <span class="px-2 py-0.5 rounded text-xs font-black border ${badgeColor} shrink-0">${item.rarity}</span>
-                    <div class="text-sm font-bold ${unlocked ? 'text-white' : 'text-slate-600'} leading-snug">
-                        ${unlocked ? item.text.replace(/\n/g, ' ') : '？？？？？？'}
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="px-2 py-0.5 rounded text-xs font-black border ${badgeColor} shrink-0">${item.rarity}</span>
+                        <div class="text-sm font-bold ${unlocked ? 'text-white' : 'text-slate-600'} leading-snug truncate">
+                            ${unlocked ? item.text.replace(/\n/g, ' ') : '？？？？？？'}
+                        </div>
                     </div>
+                    ${unlocked ? '<span class="text-xs text-amber-300 font-bold shrink-0">見る ›</span>' : ''}
                 `;
+                if (unlocked) {
+                    row.addEventListener('click', () => {
+                        closeDex();
+                        tenResultScreen.classList.add('hidden');
+                        tenResultScreen.classList.remove('flex');
+                        showCard(item, false, false);
+                        nextDrawBtn.textContent = 'もう1回引く';
+                    });
+                }
                 dexList.appendChild(row);
             });
 
