@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Litera Gacha - Complete Edition</title>
+    <title>Litera Gacha</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap');
@@ -17,7 +17,7 @@
 
         body {
             font-family: 'Noto Sans JP', sans-serif;
-            background: radial-gradient(circle at 50% 40%, #1e1b4b 0%, #090d16 70%, #02040a 100%);
+            background: radial-gradient(circle at 50% 42%, #241b54 0%, #0b0f1c 68%, #02040a 100%);
             color: #ffffff;
             overflow: hidden;
             touch-action: manipulation;
@@ -32,18 +32,18 @@
             position: fixed;
             inset: 0;
             background-image: 
-                radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.4), transparent),
-                radial-gradient(2px 2px at 80% 20%, rgba(168,85,247,0.5), transparent),
+                radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.45), transparent),
+                radial-gradient(2px 2px at 80% 20%, rgba(236,72,153,0.5), transparent),
                 radial-gradient(3px 3px at 40% 70%, rgba(56,189,248,0.4), transparent),
-                radial-gradient(2px 2px at 75% 80%, rgba(250,204,21,0.4), transparent);
-            background-size: 250px 250px;
-            animation: ambientDrift 20s linear infinite;
+                radial-gradient(2px 2px at 75% 80%, rgba(250,204,21,0.45), transparent);
+            background-size: 240px 240px;
+            animation: ambientDrift 18s linear infinite;
             pointer-events: none;
             z-index: 0;
         }
         @keyframes ambientDrift {
             0% { transform: translateY(0); }
-            100% { transform: translateY(-250px); }
+            100% { transform: translateY(-240px); }
         }
 
         /* --- 1. ド派手な回転集中線（サンバースト） --- */
@@ -57,10 +57,10 @@
             margin-left: -110vmax;
             background: repeating-conic-gradient(
                 from 0deg,
-                rgba(255, 255, 255, 0.22) 0deg 10deg,
+                rgba(255, 255, 255, 0.24) 0deg 10deg,
                 transparent 10deg 20deg
             );
-            animation: spinBurst 2.4s linear infinite;
+            animation: spinBurst 2.2s linear infinite;
             opacity: 0;
             pointer-events: none;
             z-index: 5;
@@ -75,7 +75,7 @@
 
         /* --- 2. 画面全体の激しいシェイク --- */
         .screen-shake {
-            animation: globalShake 0.22s ease-in-out infinite;
+            animation: globalShake 0.2s ease-in-out infinite;
         }
         @keyframes globalShake {
             0%, 100% { transform: translate(0, 0) rotate(0deg); }
@@ -85,15 +85,25 @@
             80% { transform: translate(4px, 3px) rotate(0.8deg); }
         }
 
-        /* --- パック待機アニメーション（ポケポケ風浮遊） --- */
+        /* --- パック待機アニメーション＆画像馴染ませ処理 --- */
         .pack-idle {
             animation: floatPack 3.2s ease-in-out infinite;
-            filter: drop-shadow(0 20px 35px rgba(236, 72, 153, 0.35));
-            transition: transform 0.15s ease;
+            filter: drop-shadow(0 18px 36px rgba(236, 72, 153, 0.45));
         }
         @keyframes floatPack {
             0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-10px) rotate(1deg); }
+            50% { transform: translateY(-10px) rotate(0.8deg); }
+        }
+
+        /* 横長背景付きパック画像の四隅を自然に溶け込ませる */
+        .pack-photo-blend {
+            width: 84vw;
+            max-width: 360px;
+            border-radius: 24px;
+            object-fit: cover;
+            -webkit-mask-image: radial-gradient(ellipse 90% 88% at 50% 50%, #000000 68%, transparent 100%);
+            mask-image: radial-gradient(ellipse 90% 88% at 50% 50%, #000000 68%, transparent 100%);
+            box-shadow: 0 0 45px rgba(244, 114, 182, 0.35);
         }
 
         /* --- 3. 光の昇格演出（1.5倍速：1.6秒で青→赤→金→極光） --- */
@@ -104,41 +114,42 @@
         }
         @keyframes packEscalate {
             0% {
-                filter: drop-shadow(0 0 15px rgba(59, 130, 246, 0.8)) brightness(1.1);
+                filter: drop-shadow(0 0 15px rgba(59, 130, 246, 0.85)) brightness(1.1);
                 transform: scale(1) rotate(0deg);
             }
             35% {
-                filter: drop-shadow(0 0 35px rgba(239, 68, 68, 0.95)) brightness(1.6);
-                transform: scale(1.12) rotate(-3deg);
+                filter: drop-shadow(0 0 38px rgba(239, 68, 68, 0.95)) brightness(1.65);
+                transform: scale(1.12) rotate(-2.5deg);
             }
             70% {
-                filter: drop-shadow(0 0 65px rgba(250, 204, 21, 1)) brightness(2.6);
-                transform: scale(1.24) rotate(3deg);
+                filter: drop-shadow(0 0 70px rgba(250, 204, 21, 1)) brightness(2.7);
+                transform: scale(1.24) rotate(2.5deg);
             }
             100% {
-                filter: drop-shadow(0 0 110px rgba(255, 255, 255, 1)) brightness(5.5);
+                filter: drop-shadow(0 0 115px rgba(255, 255, 255, 1)) brightness(5.5);
                 transform: scale(1.38) rotate(0deg);
             }
         }
 
-        /* --- 確定演出カットイン（左から右へシュバッと通過・画面幅に完全フィット） --- */
+        /* --- 確定演出カットイン（帯ごと左から右へシュバッと駆け抜けて完全消滅） --- */
         .cut-in-wrapper {
             position: fixed;
             top: 50%;
             left: 0;
             width: 100vw;
-            transform: translateY(-50%) skewY(-6deg);
             z-index: 45;
             pointer-events: none;
-            overflow: hidden;
             display: none;
             padding: 14px 0;
-            background: linear-gradient(90deg, transparent, rgba(0,0,0,0.85) 15%, rgba(0,0,0,0.85) 85%, transparent);
-            border-top: 2px solid #ff003c;
-            border-bottom: 2px solid #ff003c;
+            background: linear-gradient(90deg, rgba(15,0,5,0.92), rgba(45,0,12,0.96) 50%, rgba(15,0,5,0.92));
+            border-top: 2px solid #ff1744;
+            border-bottom: 2px solid #ff1744;
+            box-shadow: 0 0 30px rgba(255, 23, 68, 0.65);
+            transform: translate(-115%, -50%) skewY(-6deg);
+            opacity: 0;
         }
         .cut-in-text {
-            font-size: clamp(2.2rem, 10.5vw, 4.2rem);
+            font-size: clamp(2.1rem, 10vw, 4rem);
             font-weight: 900;
             color: #ff1744;
             text-align: center;
@@ -147,34 +158,31 @@
                 -2px -2px 0px #ffffff,
                 2px -2px 0px #ffffff,
                 -2px 2px 0px #ffffff,
-                0 0 25px #ff003c;
+                0 0 24px #ff003c;
             white-space: nowrap;
             letter-spacing: -0.02em;
-            transform: translateX(-110%);
         }
         .show-cut-in {
             display: block;
+            animation: bannerSlashAcross 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
-        .show-cut-in .cut-in-text {
-            animation: slideLeftToRight 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        @keyframes slideLeftToRight {
+        @keyframes bannerSlashAcross {
             0% {
-                transform: translateX(-110%) scale(0.9);
+                transform: translate(-115%, -50%) skewY(-6deg);
                 opacity: 0;
             }
-            18% {
-                transform: translateX(-6%) scale(1.05);
+            16% {
+                transform: translate(-4%, -50%) skewY(-6deg);
                 opacity: 1;
-                filter: brightness(1.6);
+                filter: brightness(1.4);
             }
-            78% {
-                transform: translateX(6%) scale(1);
+            76% {
+                transform: translate(4%, -50%) skewY(-6deg);
                 opacity: 1;
                 filter: brightness(1);
             }
             100% {
-                transform: translateX(115%) scale(0.95);
+                transform: translate(115%, -50%) skewY(-6deg);
                 opacity: 0;
             }
         }
@@ -257,7 +265,7 @@
             bottom: 10%;
             font-family: 'Noto Sans JP', sans-serif;
             font-size: 0.75rem;
-            color: rgba(150, 0, 0, 0.5);
+            color: rgba(160, 0, 0, 0.55);
             letter-spacing: 0.2em;
             opacity: 0;
             transition: opacity 1s ease;
@@ -409,7 +417,6 @@
         }
 
         /* --- レアリティ別カラー --- */
-        /* N（ノーマル） */
         .rarity-N {
             background: linear-gradient(145deg, #f1f5f9 0%, #cbd5e1 50%, #94a3b8 100%);
             color: #1e293b;
@@ -427,7 +434,6 @@
             color: #334155;
         }
 
-        /* SR（スーパーレア - 虹色ホログラム） */
         .rarity-SR {
             background: linear-gradient(125deg, #ff0080, #ff8c00, #ffd700, #00e5ff, #8a2be2, #ff0080);
             background-size: 300% 300%;
@@ -447,7 +453,6 @@
             border: 1px solid rgba(255, 255, 255, 0.5);
         }
 
-        /* UR（ウルトラレア - 黄金の輝き） */
         .rarity-UR {
             background: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
             background-size: 250% 250%;
@@ -469,7 +474,6 @@
             box-shadow: 0 0 12px rgba(250, 204, 21, 0.4);
         }
 
-        /* UR（サイコパス特効 - 紅蓮のオーラ） */
         .rarity-PSYCHO {
             background: linear-gradient(135deg, #2b0000, #dc2626, #450a0a, #ef4444, #090000);
             background-size: 250% 250%;
@@ -537,18 +541,17 @@
     </div>
 
     <!-- ガチャ初期画面 -->
-    <div id="start-screen" class="flex flex-col items-center justify-center w-full h-full absolute inset-0 z-20 px-6">
-        <div class="text-xs font-bold tracking-[0.28em] text-pink-300/80 mb-3 uppercase">Litera Quote Pack</div>
+    <div id="start-screen" class="flex flex-col items-center justify-center w-full h-full absolute inset-0 z-20 px-4">
+        <div class="text-xs font-bold tracking-[0.28em] text-pink-300/85 mb-4 uppercase">Litera Quote Pack</div>
         
-        <!-- パック画像（未アップロード時のフォールバックデザイン付き） -->
-        <div id="pack-container" class="relative mb-10 flex items-center justify-center">
+        <!-- パック画像（自動フォールバック対応） -->
+        <div id="pack-container" class="relative mb-9 flex items-center justify-center">
             <img id="pack-image"
-                 src="file_0000000061ec820bb7037ec50004f02e.png"
+                 src="pack.png"
                  alt="Litera Pack"
-                 class="w-60 sm:w-64 rounded-lg pack-idle object-contain"
-                 onerror="this.style.display='none'; document.getElementById('fallback-pack').style.display='flex';">
+                 class="pack-photo-blend pack-idle">
             
-            <!-- 画像が見つからない場合のCSS製パック -->
+            <!-- 画像が見つからない場合の予備パック -->
             <div id="fallback-pack" style="display: none;" class="w-56 h-80 rounded-xl bg-gradient-to-b from-pink-400 via-rose-500 to-pink-600 p-4 flex-col justify-between border-2 border-pink-200/70 shadow-2xl pack-idle relative overflow-hidden">
                 <div class="flex justify-between items-center border-b border-white/30 pb-2">
                     <span class="bg-red-600 text-white text-[10px] font-black px-1.5 py-0.5 rounded">カードゲーム</span>
@@ -567,7 +570,7 @@
         </button>
     </div>
 
-    <!-- 確定演出カットイン（左→右） -->
+    <!-- 確定演出カットイン（帯ごと左→右へ抜けて消える） -->
     <div id="cut-in" class="cut-in-wrapper">
         <div class="cut-in-text">ガンガンガンガンッ</div>
     </div>
@@ -583,14 +586,11 @@
     </div>
 
     <!-- カード結果画面 -->
-    <div id="result-screen" class="card-container w-full h-full absolute inset-0 flex-col items-center justify-center bg-black/80 backdrop-blur-md cursor-pointer px-4">
+    <div id="result-screen" class="card-container w-full h-full absolute inset-0 flex-col items-center justify-center bg-black/80 backdrop-blur-md px-4">
         <div id="new-badge" class="hidden mb-2 px-3 py-0.5 rounded-full bg-amber-400 text-slate-950 text-xs font-black tracking-widest animate-bounce">
             NEW!
         </div>
-        <div class="text-gray-300 mb-5 text-xs sm:text-sm tracking-widest animate-pulse font-bold">
-            画面タップでもう一度引く（カードは指で傾けられます）
-        </div>
-        <div id="card-tilt-wrapper" class="card-wrapper">
+        <div id="card-tilt-wrapper" class="card-wrapper mb-6">
             <div id="card" class="card-body">
                 <div id="card-bg" class="card-inner">
                     <div class="card-glare" id="card-glare"></div>
@@ -601,6 +601,12 @@
                     <div id="card-rarity" class="rarity-badge"></div>
                 </div>
             </div>
+        </div>
+        <div class="text-center space-y-2">
+            <div class="text-[11px] text-slate-400">カードを指でなぞると立体的に傾きます</div>
+            <button id="next-draw-btn" class="px-8 py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-sm font-bold text-white tracking-wider active:scale-95 transition">
+                もう一度引く
+            </button>
         </div>
     </div>
 
@@ -626,21 +632,19 @@
 
     <script>
         // =========================================================================
+        // 🖼️ パック画像のファイル名設定
+        // GitHubに置いた画像ファイル名に合わせてここを変更できます（標準は 'pack.png'）
+        // =========================================================================
+        const PACK_IMAGE_CANDIDATES = [
+            'pack.png',
+            'pack.jpg',
+            'pack.jpeg',
+            'file_0000000061ec820bb7037ec50004f02e.png'
+        ];
+
+        // =========================================================================
         // 🛠️ ガチャのネタ追加・編集エリア 🛠️
         // 新しいネタを増やしたい時は、下のリストに1行コピー＆ペーストするだけ！
-        //
-        // 【項目の説明】
-        // ・id     : 重複しない英数字（例: 'sr4', 'n4'）※図鑑の保存に使います
-        // ・rarity : 'UR' / 'SR' / 'N' の3段階
-        // ・type   : 演出タイプ
-        //     'horror'  -> 特別ホラー演出（暗転＋明朝体）
-        //     'psycho'  -> 赤黒サイコパス特効UR
-        //     'gold'    -> 黄金の通常UR
-        //     'holo'    -> 虹色ホログラムSR
-        //     'fakeout' -> 「ガンガンガンガンッ」確定演出からのN落ち
-        //     'normal'  -> 通常N
-        // ・text   : カードに表示する文字（改行したい場所には \n を入れる）
-        // ・weight : 出やすさの重み（8以上に設定中）
         // =========================================================================
         const gachaPool = [
             /* --- UR (ウルトラレア：各8% / 計24%) --- */
@@ -693,7 +697,7 @@
             {
                 id: 'n_meshi',
                 rarity: 'N',
-                type: 'fakeout', // 確定演出からのN落ち！
+                type: 'fakeout', // 「ガンガンガンガンッ」確定演出からのN落ち！
                 text: '飯がまずくなる\nだろぉ！！',
                 weight: 10
             },
@@ -731,12 +735,15 @@
         const sunburst = document.getElementById('sunburst');
         const startScreen = document.getElementById('start-screen');
         const packContainer = document.getElementById('pack-container');
+        const packImage = document.getElementById('pack-image');
+        const fallbackPack = document.getElementById('fallback-pack');
         const drawBtn = document.getElementById('draw-btn');
         const cutIn = document.getElementById('cut-in');
         const flash = document.getElementById('flash');
         const horrorScreen = document.getElementById('horror-screen');
         const horrorHint = document.getElementById('horror-hint');
         const resultScreen = document.getElementById('result-screen');
+        const nextDrawBtn = document.getElementById('next-draw-btn');
         const cardTiltWrapper = document.getElementById('card-tilt-wrapper');
         const cardBg = document.getElementById('card-bg');
         const cardGlare = document.getElementById('card-glare');
@@ -746,6 +753,19 @@
         const topBar = document.getElementById('top-bar');
         const canvas = document.getElementById('particle-canvas');
         const ctx = canvas.getContext('2d');
+
+        // パック画像の候補順読み込み（存在しない場合は次の候補へフォールバック）
+        let candidateIndex = 0;
+        packImage.addEventListener('error', () => {
+            candidateIndex++;
+            if (candidateIndex < PACK_IMAGE_CANDIDATES.length) {
+                packImage.src = PACK_IMAGE_CANDIDATES[candidateIndex];
+            } else {
+                packImage.style.display = 'none';
+                fallbackPack.style.display = 'flex';
+            }
+        });
+        packImage.src = PACK_IMAGE_CANDIDATES[0];
 
         // 図鑑＆サウンドUI
         const dexBtn = document.getElementById('dex-btn');
@@ -763,6 +783,7 @@
         let particles = [];
         let soundEnabled = true;
         let audioCtx = null;
+        let cutInTimer = null;
 
         // ローカルストレージ保存データ
         const STORAGE_KEY = 'litera_gacha_save_v1';
@@ -847,7 +868,6 @@
         function playExplosionSE(rarity) {
             if (!soundEnabled || !audioCtx) return;
             const now = audioCtx.currentTime;
-            // 重低音インパクト
             const sub = audioCtx.createOscillator();
             const subGain = audioCtx.createGain();
             sub.type = 'sine';
@@ -860,7 +880,6 @@
             sub.start(now);
             sub.stop(now + 0.45);
 
-            // レア度に応じたファンファーレ和音
             const notes = rarity === 'UR'
                 ? [523.25, 659.25, 783.99, 1046.50, 1318.51]
                 : rarity === 'SR'
@@ -884,7 +903,6 @@
         function playHorrorSE() {
             if (!soundEnabled || !audioCtx) return;
             const now = audioCtx.currentTime;
-            // 不協和音の低い唸り
             [55, 58.27].forEach(freq => {
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
@@ -967,11 +985,22 @@
             else ctx.clearRect(0, 0, canvas.width, canvas.height);
         }
 
+        // カットイン帯を確実に非表示にするヘルパー
+        function hideCutIn() {
+            if (cutInTimer) {
+                clearTimeout(cutInTimer);
+                cutInTimer = null;
+            }
+            cutIn.classList.remove('show-cut-in');
+            cutIn.style.display = 'none';
+        }
+
         // --- ガチャ実行フロー（1.5倍速・ドパガキ仕様） ---
         drawBtn.addEventListener('click', () => {
             if (isAnimating) return;
             isAnimating = true;
             canDismissResult = false;
+            hideCutIn();
 
             initAudio();
             playChargeSE();
@@ -996,17 +1025,24 @@
             mainBody.classList.add('screen-shake');
             packContainer.classList.add('pack-escalation');
 
-            // 特殊演出1：確定演出カットイン（左→右）からのN落ち
+            // 特殊演出1：確定演出カットイン（帯ごと左→右へ駆け抜けて消滅）からのN落ち
             if (resultCard.type === 'fakeout') {
                 setTimeout(() => {
+                    cutIn.style.display = 'block';
+                    // リフローを強制してアニメーションを確実に再生
+                    void cutIn.offsetWidth;
                     cutIn.classList.add('show-cut-in');
                     playCutInSE();
-                }, 650);
+                    cutInTimer = setTimeout(() => {
+                        hideCutIn();
+                    }, 800);
+                }, 620);
             }
 
             // 特殊演出2：「消して」特別ホラー演出
             if (resultCard.type === 'horror') {
                 setTimeout(() => {
+                    hideCutIn();
                     sunburst.classList.remove('show-sunburst');
                     mainBody.classList.remove('screen-shake');
                     packContainer.style.visibility = 'hidden';
@@ -1025,6 +1061,7 @@
 
             // 通常＆UR/SR爆発フロー（1.6秒で到達）
             setTimeout(() => {
+                hideCutIn();
                 flash.classList.add('play-flash');
                 explodeParticles(resultCard.rarity);
                 playExplosionSE(resultCard.rarity);
@@ -1040,15 +1077,14 @@
 
         // --- カード描画 ---
         function showCard(card, isNew) {
+            hideCutIn();
             startScreen.style.display = 'none';
             resultScreen.style.display = 'flex';
             cardTiltWrapper.style.transform = 'rotateX(0deg) rotateY(0deg)';
 
-            // NEWバッジ表示
             if (isNew) newBadge.classList.remove('hidden');
             else newBadge.classList.add('hidden');
 
-            // クラスリセット＆レアリティ適用
             cardBg.className = 'card-inner';
             if (card.type === 'psycho') {
                 cardBg.classList.add('rarity-PSYCHO', 'card-shimmer');
@@ -1058,7 +1094,6 @@
                 cardBg.classList.add(`rarity-${card.rarity}`);
             }
 
-            // 文字の長さに応じてフォントサイズクラスを自動最適化
             const plainLen = card.text.replace(/\n/g, '').length;
             cardText.className = 'card-text';
             if (plainLen >= 22) {
@@ -1070,16 +1105,16 @@
             cardText.textContent = card.text;
             cardRarity.textContent = card.rarity;
 
-            // 誤タップ防止のため0.45秒後にタップリセット解禁
             setTimeout(() => {
                 canDismissResult = true;
             }, 450);
         }
 
-        // --- ポケポケ風 3Dカードチルト＆光沢操作 ---
+        // --- ポケポケ風 3Dカードチルト＆誤爆防止操作 ---
         let pointerStartX = 0;
         let pointerStartY = 0;
         let isDraggingCard = false;
+        let lastDragTimestamp = 0;
 
         function handleTilt(clientX, clientY) {
             const rect = cardTiltWrapper.getBoundingClientRect();
@@ -1087,8 +1122,8 @@
             const y = clientY - rect.top;
             const centerX = rect.width / 2;
             const centerY = rect.height / 2;
-            const rotateY = ((x - centerX) / centerX) * 16;
-            const rotateX = -((y - centerY) / centerY) * 16;
+            const rotateY = Math.max(-20, Math.min(20, ((x - centerX) / centerX) * 18));
+            const rotateX = Math.max(-20, Math.min(20, -((y - centerY) / centerY) * 18));
 
             cardTiltWrapper.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
             const percentX = Math.max(0, Math.min(100, (x / rect.width) * 100));
@@ -1097,7 +1132,7 @@
             cardGlare.style.setProperty('--my', `${percentY}%`);
         }
 
-        resultScreen.addEventListener('touchstart', (e) => {
+        cardTiltWrapper.addEventListener('touchstart', (e) => {
             if (e.touches.length > 0) {
                 pointerStartX = e.touches[0].clientX;
                 pointerStartY = e.touches[0].clientY;
@@ -1105,37 +1140,54 @@
             }
         }, { passive: true });
 
-        resultScreen.addEventListener('touchmove', (e) => {
+        cardTiltWrapper.addEventListener('touchmove', (e) => {
             if (e.touches.length > 0) {
                 const dx = Math.abs(e.touches[0].clientX - pointerStartX);
                 const dy = Math.abs(e.touches[0].clientY - pointerStartY);
-                if (dx > 8 || dy > 8) isDraggingCard = true;
+                if (dx > 5 || dy > 5) {
+                    isDraggingCard = true;
+                    lastDragTimestamp = Date.now();
+                }
                 handleTilt(e.touches[0].clientX, e.touches[0].clientY);
             }
         }, { passive: true });
 
-        resultScreen.addEventListener('touchend', () => {
+        cardTiltWrapper.addEventListener('touchend', () => {
             cardTiltWrapper.style.transform = 'rotateX(0deg) rotateY(0deg)';
-            if (!isDraggingCard && canDismissResult) {
-                resetGacha();
+            if (isDraggingCard) {
+                lastDragTimestamp = Date.now();
             }
         });
 
-        // PCブラウザ確認用マウス操作
-        resultScreen.addEventListener('mousemove', (e) => {
+        // PCマウスでの傾け確認用
+        cardTiltWrapper.addEventListener('mousemove', (e) => {
             handleTilt(e.clientX, e.clientY);
         });
-        resultScreen.addEventListener('click', () => {
+        cardTiltWrapper.addEventListener('mouseleave', () => {
+            cardTiltWrapper.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        });
+
+        // 「もう一度引く」ボタン＆背景タップ（カード傾け直後の誤爆は完全ブロック）
+        nextDrawBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
             if (canDismissResult) resetGacha();
+        });
+
+        resultScreen.addEventListener('click', (e) => {
+            if (!canDismissResult) return;
+            // カード本体の上をタップ・ドラッグした時は閉じない（傾け操作専用）
+            if (cardTiltWrapper.contains(e.target)) return;
+            if (Date.now() - lastDragTimestamp < 350) return;
+            resetGacha();
         });
 
         // --- リセット処理（連続ガチャ用） ---
         function resetGacha() {
             isAnimating = false;
             canDismissResult = false;
+            hideCutIn();
             packContainer.classList.remove('pack-escalation');
             packContainer.style.visibility = 'visible';
-            cutIn.classList.remove('show-cut-in');
             flash.classList.remove('play-flash');
             sunburst.classList.remove('show-sunburst');
             mainBody.classList.remove('screen-shake');
